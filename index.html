@@ -285,6 +285,24 @@
     background:var(--card);box-shadow:var(--shadow);padding:clamp(18px,3.5vw,28px)}
   .swap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
     background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet))}
+  .wallet-judul{max-width:440px;margin:0 auto 12px;font-weight:800;font-size:16px}
+  .wallet-pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:0 auto 18px}
+  .wallet-btn{display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 14px;text-align:left;
+    border:1px solid var(--line);border-radius:14px;background:var(--card-2);color:var(--ink);
+    transition:transform .15s,border-color .15s}
+  .wallet-btn:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+  .wallet-btn.terhubung{border-color:var(--green);box-shadow:0 0 16px rgba(0,230,140,.25)}
+  .wallet-ikon{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:15px;color:#fff}
+  .wallet-ikon.jup{background:#00a86b}.wallet-ikon.phantom{background:#6c4bd8}
+  .wallet-ikon.bitget{background:#0aa5a0}.wallet-ikon.okx{background:#22262e;border:1px solid var(--line-strong)}
+  .wallet-teks{min-width:0}
+  .wallet-nama{display:block;font-weight:700;font-size:14.5px;line-height:1.25}
+  .wallet-status{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .wallet-btn.terhubung .wallet-status{color:var(--green)}
+  html[data-theme="hacker"] .wallet-btn{border-radius:6px}
+  html[data-theme="hacker"] .wallet-ikon{border-radius:4px}
+  @media (max-width:420px){ .wallet-pilih{grid-template-columns:1fr} }
   .swap-target{width:100%;max-width:440px;height:600px;margin:0 auto}
   .swap-note{color:var(--muted);font-size:13.5px;line-height:1.6;margin:18px auto 0;max-width:440px;text-align:center}
   html[data-theme="hacker"] .swap-card{border-radius:6px}
@@ -592,6 +610,30 @@
     <div class="sec-head"><h2>Swap jual beli</h2></div>
     <p class="sec-note">Tukar token Solana langsung dari halaman ini.</p>
     <div class="swap-card">
+      <p class="wallet-judul">Connect wallet</p>
+      <div class="wallet-pilih" role="group" aria-label="Pilih wallet Solana untuk connect ke swap">
+        <button class="wallet-btn" type="button" data-wallet="jupiter">
+          <span class="wallet-ikon jup" aria-hidden="true">J</span>
+          <span class="wallet-teks"><span class="wallet-nama">Jupiter Wallet</span>
+          <span class="wallet-status" data-wallet-status>Memeriksa…</span></span>
+        </button>
+        <button class="wallet-btn" type="button" data-wallet="phantom">
+          <span class="wallet-ikon phantom" aria-hidden="true">P</span>
+          <span class="wallet-teks"><span class="wallet-nama">Phantom</span>
+          <span class="wallet-status" data-wallet-status>Memeriksa…</span></span>
+        </button>
+        <button class="wallet-btn" type="button" data-wallet="bitget">
+          <span class="wallet-ikon bitget" aria-hidden="true">B</span>
+          <span class="wallet-teks"><span class="wallet-nama">Bitget Wallet</span>
+          <span class="wallet-status" data-wallet-status>Memeriksa…</span></span>
+        </button>
+        <button class="wallet-btn" type="button" data-wallet="okx">
+          <span class="wallet-ikon okx" aria-hidden="true">O</span>
+          <span class="wallet-teks"><span class="wallet-nama">OKX Wallet</span>
+          <span class="wallet-status" data-wallet-status>Memeriksa…</span></span>
+        </button>
+      </div>
+      <p class="swap-note" id="walletStatus" style="margin:0 auto 18px">Di HP, ketuk Phantom, Bitget, atau OKX untuk membuka halaman ini di browser aplikasi wallet tersebut. Untuk Jupiter, buka aplikasi Jupiter lalu ketuk ikon globe (browser dApp). Setelah itu ketuk Connect di kotak swap dan pilih wallet-mu.</p>
       <div class="swap-target" id="jupiter-plugin"></div>
       <p class="swap-note" id="swapStatus">Memuat swap…</p>
       <p class="swap-note">Hubungkan wallet Solana-mu, lalu periksa token, jumlah, dan biaya sebelum menyetujui transaksi. Jangan pernah membagikan seed phrase atau private key ke siapa pun.</p>
@@ -2196,6 +2238,10 @@
       "Source: Binance (BTC/USDT & SOL/USDT pairs), fetched directly from your browser and updated automatically every 10 seconds while this page is open. Crypto prices move constantly — this is not investment advice.",
     "Swap jual beli": "Buy & sell swap",
     "Tukar token Solana langsung dari halaman ini.": "Swap Solana tokens right from this page.",
+    "Connect wallet": "Connect wallet",
+    "Memeriksa…": "Checking…",
+    "Di HP, ketuk Phantom, Bitget, atau OKX untuk membuka halaman ini di browser aplikasi wallet tersebut. Untuk Jupiter, buka aplikasi Jupiter lalu ketuk ikon globe (browser dApp). Setelah itu ketuk Connect di kotak swap dan pilih wallet-mu.":
+      "On a phone, tap Phantom, Bitget, or OKX to open this page in that wallet app's browser. For Jupiter, open the Jupiter app and tap the globe icon (dApp browser). Then tap Connect in the swap box and pick your wallet.",
     "Memuat swap…": "Loading swap…",
     "Swap siap — hubungkan wallet untuk mulai.": "Swap ready — connect your wallet to start.",
     "Swap belum termuat — periksa koneksi, lalu muat ulang halaman ini.": "Swap didn't load — check your connection, then reload this page.",
@@ -2392,6 +2438,133 @@
   }
   if (document.readyState === "complete") mulai();
   else window.addEventListener("load", mulai);
+
+  // ----- pilihan wallet: Jupiter, Phantom, Bitget, OKX -----
+  // Kotak swap hanya menampilkan wallet yang terdeteksi di browser ini.
+  // Di HP (tanpa ekstensi) tombol di bawah membuka halaman ini di browser
+  // aplikasi wallet-nya, supaya wallet itu muncul di daftar Connect swap.
+  var URL_SITUS = "https://rudijoker.github.io/website-profil-rudi/#swap";
+  var diHP = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  var infoWallet = document.getElementById("walletStatus");
+  var tombolWallet = document.querySelectorAll(".wallet-btn[data-wallet]");
+  var terhubung = null; // { id, nama, alamat }
+  var pesanKhusus = false;
+
+  function en(){ return document.documentElement.lang === "en"; }
+  function providerWallet(id){
+    try {
+      if (id === "jupiter") {
+        if (window.jupiter && window.jupiter.solana) return window.jupiter.solana;
+        if (window.phantom && window.phantom.solana && window.phantom.solana.jupiterWallet) return window.phantom.solana;
+        if (window.solana && window.solana.isJupiter) return window.solana;
+        return null;
+      }
+      if (id === "phantom") return (window.phantom && window.phantom.solana) || null;
+      if (id === "bitget") return (window.bitkeep && window.bitkeep.solana) || (window.bitget && window.bitget.solana) || null;
+      if (id === "okx") return (window.okxwallet && window.okxwallet.solana) || null;
+    } catch (e) { return null; }
+    return null;
+  }
+  function namaWallet(id){
+    return { jupiter: "Jupiter Wallet", phantom: "Phantom", bitget: "Bitget Wallet", okx: "OKX Wallet" }[id] || id;
+  }
+  function segarkanStatus(){
+    tombolWallet.forEach(function(btn){
+      var id = btn.getAttribute("data-wallet");
+      var label = btn.querySelector("[data-wallet-status]");
+      if (!label) return;
+      btn.classList.toggle("terhubung", !!(terhubung && terhubung.id === id));
+      if (terhubung && terhubung.id === id) {
+        label.textContent = (en() ? "Connected • " : "Terhubung • ") + terhubung.alamat;
+      } else if (providerWallet(id)) {
+        label.textContent = en() ? "Detected — tap to connect" : "Terdeteksi — ketuk untuk connect";
+      } else if (diHP) {
+        label.textContent = id === "jupiter"
+          ? (en() ? "Via Jupiter app browser" : "Lewat browser aplikasi Jupiter")
+          : (en() ? "Open in wallet app" : "Buka di aplikasi wallet");
+      } else {
+        label.textContent = en() ? "Not detected in this browser" : "Belum terdeteksi di browser ini";
+      }
+    });
+  }
+  function tampilPesan(idPesan, enPesan){
+    pesanKhusus = true;
+    if (infoWallet) infoWallet.textContent = en() ? enPesan : idPesan;
+  }
+  function tautanAplikasi(id){
+    var url = encodeURIComponent(URL_SITUS);
+    if (id === "phantom") {
+      return "https://phantom.com/ul/browse/" + url + "?ref=" + encodeURIComponent("https://rudijoker.github.io");
+    }
+    if (id === "bitget") {
+      var actionID = "rudi-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      return "https://bkcode.vip?action=DApp&actionID=" + actionID + "&dappName=" + encodeURIComponent("Website Profil Rudi") + "&url=" + url;
+    }
+    if (id === "okx") {
+      return "https://www.okx.com/download?deeplink=" + encodeURIComponent("okx://wallet/dapp/url?dappUrl=" + url);
+    }
+    return null;
+  }
+
+  tombolWallet.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-wallet");
+      var nama = namaWallet(id);
+      var provider = providerWallet(id);
+      if (provider && typeof provider.connect === "function") {
+        tampilPesan("Menghubungkan ke " + nama + "… setujui permintaan connect di wallet-mu.",
+                    "Connecting to " + nama + "… approve the connect request in your wallet.");
+        provider.connect().then(function(hasil){
+          var kunci = (hasil && hasil.publicKey) || provider.publicKey;
+          var alamat = kunci ? String(kunci.toString ? kunci.toString() : kunci) : "";
+          var pendek = alamat.length > 10 ? alamat.slice(0, 4) + "…" + alamat.slice(-4) : alamat;
+          terhubung = { id: id, nama: nama, alamat: pendek };
+          segarkanStatus();
+          tampilPesan(nama + " terhubung" + (pendek ? " (" + pendek + ")" : "") + ". Sekarang ketuk Connect di kotak swap lalu pilih " + nama + " untuk mulai swap.",
+                      nama + " connected" + (pendek ? " (" + pendek + ")" : "") + ". Now tap Connect in the swap box and pick " + nama + " to start swapping.");
+        }).catch(function(){
+          tampilPesan("Koneksi ke " + nama + " dibatalkan. Ketuk lagi kalau mau mencoba lagi.",
+                      "Connection to " + nama + " was cancelled. Tap again to retry.");
+        });
+        return;
+      }
+      if (diHP) {
+        var tautan = tautanAplikasi(id);
+        if (tautan) {
+          tampilPesan("Membuka halaman ini di aplikasi " + nama + "… setelah terbuka, ketuk Connect di kotak swap lalu pilih " + nama + ".",
+                      "Opening this page in the " + nama + " app… once it opens, tap Connect in the swap box and pick " + nama + ".");
+          var jangkar = document.createElement("a");
+          jangkar.href = tautan;
+          document.body.appendChild(jangkar);
+          jangkar.click();
+          jangkar.remove();
+          return;
+        }
+        // Jupiter Mobile tidak punya tautan buka-dApp publik; pakai browser dApp di aplikasinya.
+        tampilPesan("Untuk Jupiter di HP: buka aplikasi Jupiter, ketuk ikon globe di kanan atas (browser dApp), lalu buka rudijoker.github.io/website-profil-rudi — setelah itu Jupiter muncul di daftar Connect kotak swap. Di Android, Jupiter juga bisa dipilih lewat Mobile Wallet Adapter di kotak swap.",
+                    "For Jupiter on a phone: open the Jupiter app, tap the globe icon at the top right (dApp browser), then open rudijoker.github.io/website-profil-rudi — Jupiter will then appear in the swap box's Connect list. On Android you can also pick Jupiter via Mobile Wallet Adapter in the swap box.");
+        return;
+      }
+      tampilPesan(nama + " belum terdeteksi di browser ini. Pasang ekstensi " + nama + " di browser desktop-mu lalu muat ulang halaman ini, atau buka halaman ini dari browser di aplikasi " + nama + " di HP.",
+                  nama + " isn't detected in this browser yet. Install the " + nama + " extension in your desktop browser and reload this page, or open this page from the " + nama + " app browser on your phone.");
+    });
+  });
+
+  segarkanStatus();
+  // Ekstensi wallet kadang menyuntik provider terlambat; periksa ulang sebentar.
+  var cekUlang = 0;
+  var timerCek = setInterval(function(){
+    segarkanStatus();
+    if (++cekUlang >= 10) clearInterval(timerCek);
+  }, 1000);
+  window.addEventListener("bahasaBerubah", function(){
+    segarkanStatus();
+    if (!pesanKhusus && infoWallet) {
+      infoWallet.textContent = en()
+        ? "On a phone, tap Phantom, Bitget, or OKX to open this page in that wallet app's browser. For Jupiter, open the Jupiter app and tap the globe icon (dApp browser). Then tap Connect in the swap box and pick your wallet."
+        : "Di HP, ketuk Phantom, Bitget, atau OKX untuk membuka halaman ini di browser aplikasi wallet tersebut. Untuk Jupiter, buka aplikasi Jupiter lalu ketuk ikon globe (browser dApp). Setelah itu ketuk Connect di kotak swap dan pilih wallet-mu.";
+    }
+  });
 })();
 </script>
 </body>
