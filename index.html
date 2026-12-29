@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" id="metaColorScheme" content="dark" />
 <link rel="icon" href="data:," />
+<!-- PENTING saat publish (mis. ke GitHub Pages): folder assets/ WAJIB ikut diunggah
+     bersama index.html, persis dengan nama/path yang sama. Foto profil memakai
+     assets/galeri-1.jpg; kalau hanya index.html yang diunggah, semua foto/logo
+     (galeri-1.jpg, logo-didi.webp, logo-didi-kedip.webp, airdrop-finder.jpg,
+     airdrop-jack.jpg, solana.jpg, bonk.jpg, wen.jpg, jupiter.jpg) akan 404/tidak tampil. -->
+<link rel="preload" as="image" href="assets/galeri-1.jpg" fetchpriority="high" />
 <title>Rudi — Profil</title>
 <meta name="description" content="Profil Rudi (@rudiarreal) dari Bulukumba, Sulawesi Selatan — riwayat game crypto, quest, dan akun crypto." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -442,7 +448,7 @@
     </div>
     <figure class="profil-foto">
       <div class="foto-bulat">
-        <img src="assets/galeri-1.jpg" width="1088" height="1088"
+        <img src="assets/galeri-1.jpg" width="1088" height="1088" fetchpriority="high" decoding="async"
           alt="Foto profil Rudi memakai helm dan penutup wajah hitam di lahan tanah merah di bawah langit cerah" />
       </div>
       <figcaption><span class="dot" aria-hidden="true"></span>Rudi · Bulukumba</figcaption>
