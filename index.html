@@ -280,7 +280,7 @@
   @media (max-width:560px){ .harga-status{margin-left:0;width:100%} }
 
   /* ---------- swap jual beli Jupiter (jup.ag) ---------- */
-  .swap-grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:36px;align-items:start}
+  .swap-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
   .swap-brand{display:flex;align-items:center;gap:16px;margin-bottom:18px}
   .swap-brand .sponsor-logo{width:64px;height:64px;border-radius:16px}
   .swap-brand b{display:block;font-size:20px;line-height:1.25}
@@ -292,20 +292,29 @@
   .swap-cek li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;
     display:grid;place-items:center;border-radius:50%;font-size:12.5px;font-weight:800;
     color:var(--on-grad);background:var(--grad);box-shadow:var(--glow)}
-  .swap-card{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:20px;
+  /* Kotak swap diperpanjang ke samping (290×260 desktop, 310×270 HP),
+     tingginya tetap; plugin di dalamnya dirender dua kali lebar kotak
+     lalu diskala 0,5 supaya seluruh tampilan swap tetap utuh dan
+     bisa diketuk, tapi ruang mendatarnya jauh lebih lega. */
+  .swap-card{position:relative;overflow:hidden;width:290px;max-width:100%;height:260px;
+    border:1px solid var(--line-strong);border-radius:12px;
     background:var(--card);box-shadow:0 0 44px rgba(0,213,255,.16),var(--shadow)}
   .swap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:3;
     background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));pointer-events:none}
-  #jupiter-plugin{width:100%;height:600px}
+  #jupiter-plugin{width:580px;height:520px;transform:scale(.5);transform-origin:top left}
   .swap-status{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;
-    padding:28px;background:var(--card);color:var(--muted);line-height:1.65;
-    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+    padding:14px;background:var(--card);color:var(--muted);line-height:1.6;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
   .swap-status.selesai{display:none}
   @media (max-width:900px){
     .swap-grid{grid-template-columns:1fr;gap:26px}
-    .swap-card{max-width:480px;width:100%;margin:0 auto}
+    .swap-card{width:300px;height:260px;margin:0 auto}
+    #jupiter-plugin{width:600px}
   }
-  @media (max-width:560px){ #jupiter-plugin{height:640px} }
+  @media (max-width:560px){
+    .swap-card{width:min(310px,100%);height:270px}
+    #jupiter-plugin{width:620px;height:540px}
+  }
 
   .closing{position:relative;overflow:hidden;margin:84px 0 0;text-align:center;
     padding:clamp(38px,6vw,58px);border-radius:24px;
@@ -2203,7 +2212,7 @@
           displayMode: "integrated",
           integratedTargetId: "jupiter-plugin",
           containerStyles: {
-            height: window.innerWidth <= 560 ? "640px" : "600px"
+            height: window.innerWidth <= 560 ? "540px" : "520px"
           }
         });
         pantauRender();
