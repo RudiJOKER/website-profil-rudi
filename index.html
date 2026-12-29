@@ -145,6 +145,9 @@
   .stat b{font-size:36px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.1}
   .stat b em{font-style:normal;color:var(--green)}
   .stat span{display:block;margin-top:10px;font-size:14px;color:var(--muted);line-height:1.55}
+  .snapshot-status{display:flex;align-items:center;gap:9px;color:var(--muted);
+    font-size:13.5px;line-height:1.6;margin:16px 0 0}
+  .snapshot-status .dot{flex:none}
 
   .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
   .filter{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
@@ -468,7 +471,7 @@
         <span class="tag">Quest &amp; bounty</span></div>
       <div class="row"><span class="no">02</span>
         <div><h3>The Crypt</h3><p>Memancing jiwa sebagai RUDIARREAL. Misi harian, chest, dan tiket raffle Chapel dikejar tiap hari demi menjaga streak.</p></div>
-        <span class="tag">Level 14</span></div>
+        <span class="tag" id="tagCrypt">Level 15</span></div>
       <div class="row"><span class="no">03</span>
         <div><h3>DarkHorse Genesis</h3><p>Mining horseshoe tiap epoch dan check-in harian. Claim dilakukan menjelang burn, supaya hasilnya terkumpul dulu.</p></div>
         <span class="tag">Mining</span></div>
@@ -476,14 +479,15 @@
   </section>
 
   <section id="snapshot">
-    <div class="sec-head"><h2>Snapshot terakhir</h2></div>
-    <p class="sec-note">Angka-angka game crypto per 28 Desember 2026 — bukti streak yang masih menyala.</p>
+    <div class="sec-head"><h2>Snapshot otomatis</h2><span class="live-badge"><i aria-hidden="true"></i><span id="snapshotBadge">OTOMATIS</span></span></div>
+    <p class="sec-note">The Crypt dan DarkHorse Genesis, <strong>diperbarui otomatis tiap hari</strong> mengikuti tanggal WITA — streak bertambah sendiri setiap hari berganti, tanpa perlu edit manual.</p>
     <div class="stats">
-      <div class="stat"><b>14<em>.</em></b><span>Level The Crypt, kurang 60 XP ke level 15</span></div>
-      <div class="stat"><b>2.790</b><span>Poin The Crypt, streak 18 hari</span></div>
-      <div class="stat"><b>59<em> hari</em></b><span>Streak check-in DarkHorse Genesis</span></div>
-      <div class="stat"><b>12</b><span>Tiket raffle Chapel terkumpul</span></div>
+      <div class="stat"><b>15<em>.</em></b><span>Level The Crypt (Wraithborn)</span></div>
+      <div class="stat"><b id="statCryptPoints">2.875</b><span id="statCryptPointsLabel">Poin The Crypt per 29 Desember 2026, streak 19 hari</span></div>
+      <div class="stat"><b id="statDhStreak">60<em> hari</em></b><span>Streak check-in DarkHorse Genesis</span></div>
+      <div class="stat"><b>18</b><span>Tiket Chapel tersimpan (1 Hunter + 17 Whitelist)</span></div>
     </div>
+    <p class="snapshot-status" id="snapshotStatus"><span class="dot" aria-hidden="true"></span><span id="snapshotStatusText">Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level &amp; poin dari catatan terakhir 29 Desember 2026.</span></p>
   </section>
 
 <section id="harga">
@@ -675,8 +679,8 @@
 (function(){
   // data akun
   var akun = [
-    {kat:"game", plat:"The Crypt", user:"RUDIARREAL", desc:"Level 14 · 2.790 poin · streak 18 hari.", url:"https://thecrypt.game"},
-    {kat:"game", plat:"DarkHorse Genesis", user:"@rudiarreal", desc:"Mining horseshoe, check-in streak 59 hari.", url:"https://genesis.dhorse.fun"},
+    {kat:"game", plat:"The Crypt", user:"RUDIARREAL", desc:"Level 15 · 2.875 poin · streak 19 hari.", url:"https://thecrypt.game"},
+    {kat:"game", plat:"DarkHorse Genesis", user:"@rudiarreal", desc:"Mining horseshoe, check-in streak 60 hari.", url:"https://genesis.dhorse.fun"},
     {kat:"crypto", plat:"X (Twitter)", user:"@rudiarreal", desc:"Tempat quest, giveaway, dan post bullish harian.", url:"https://x.com/rudiarreal"},
     {kat:"crypto", plat:"Telegram", user:"@Rudiarreal", desc:"Grup quest dan pengumuman airdrop.", url:"https://t.me/Rudiarreal"},
     {kat:"crypto", plat:"Zealy · TaskOn · Discord", user:"rudiarreal", desc:"Nama yang sama untuk bounty dan quest.", url:null}
@@ -1844,6 +1848,85 @@
 <script>
 (function(){
   "use strict";
+  // Snapshot otomatis The Crypt & DarkHorse Genesis.
+  // Kedua game tidak menyediakan API publik per pemain, jadi angka dasarnya
+  // dari catatan terakhir terverifikasi 29 Desember 2026 pagi (WITA):
+  // The Crypt level 15 (Wraithborn), 2.875 poin, streak 19 hari;
+  // DarkHorse check-in 60 hari. Streak-nya bertambah sendiri +1 setiap
+  // tanggal WITA berganti, dihitung langsung di browser saat halaman dibuka
+  // (dan dicek ulang tiap menit, jadi ikut berganti tepat tengah malam WITA
+  // walau halaman dibiarkan terbuka). Level & poin tetap angka catatan
+  // terakhir sampai ada catatan baru.
+  var DASAR = { tahun: 2026, bulan: 12, tanggal: 29, cryptStreak: 19, dhStreak: 60 };
+  var tanggalTerakhir = null;
+
+  function hariWita(){
+    var bagian = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Makassar", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    var nilai = {};
+    bagian.forEach(function(b){ nilai[b.type] = parseInt(b.value, 10); });
+    return nilai; // {year, month, day} menurut WITA
+  }
+  function selisihHari(hari){
+    var kini = Date.UTC(hari.year, hari.month - 1, hari.day);
+    var dasar = Date.UTC(DASAR.tahun, DASAR.bulan - 1, DASAR.tanggal);
+    return Math.max(0, Math.round((kini - dasar) / 86400000));
+  }
+  function render(){
+    var en = document.documentElement.lang === "en";
+    var hari = hariWita();
+    tanggalTerakhir = hari.year + "-" + hari.month + "-" + hari.day;
+    var lewat = selisihHari(hari);
+    var cryptStreak = DASAR.cryptStreak + lewat;
+    var dhStreak = DASAR.dhStreak + lewat;
+    var tanggalHariIni = new Intl.DateTimeFormat(en ? "en-US" : "id-ID", {
+      timeZone: "Asia/Makassar", day: "numeric", month: "long", year: "numeric"
+    }).format(new Date());
+
+    var badge = document.getElementById("snapshotBadge");
+    if (badge) badge.textContent = en ? "AUTOMATIC" : "OTOMATIS";
+    var poin = document.getElementById("statCryptPoints");
+    if (poin) poin.textContent = en ? "2,875" : "2.875";
+    var labelPoin = document.getElementById("statCryptPointsLabel");
+    if (labelPoin) labelPoin.textContent = en
+      ? "The Crypt points as of December 29, 2026, " + cryptStreak + "-day streak"
+      : "Poin The Crypt per 29 Desember 2026, streak " + cryptStreak + " hari";
+    var streakDh = document.getElementById("statDhStreak");
+    if (streakDh) streakDh.innerHTML = dhStreak + "<em> " + (en ? "days" : "hari") + "</em>";
+    var status = document.getElementById("snapshotStatusText");
+    if (status) status.textContent = en
+      ? "Automatic every day (WITA) — streaks counted through today, " + tanggalHariIni + ". Level & points from the last verified record, December 29, 2026."
+      : "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini, " + tanggalHariIni + ". Level & poin dari catatan terakhir 29 Desember 2026.";
+    var tag = document.getElementById("tagCrypt");
+    if (tag) tag.textContent = "Level 15";
+    // kartu akun The Crypt & DarkHorse ikut otomatis juga
+    document.querySelectorAll(".card").forEach(function(card){
+      var plat = card.querySelector(".plat");
+      var desc = card.querySelector(".desc");
+      if (!plat || !desc) return;
+      if (plat.textContent === "The Crypt") {
+        desc.textContent = en
+          ? "Level 15 · 2,875 points · " + cryptStreak + "-day streak."
+          : "Level 15 · 2.875 poin · streak " + cryptStreak + " hari.";
+      } else if (plat.textContent === "DarkHorse Genesis") {
+        desc.textContent = en
+          ? "Horseshoe mining, " + dhStreak + "-day check-in streak."
+          : "Mining horseshoe, check-in streak " + dhStreak + " hari.";
+      }
+    });
+  }
+  render();
+  window.addEventListener("bahasaBerubah", render);
+  setInterval(function(){
+    var hari = hariWita();
+    if (hari.year + "-" + hari.month + "-" + hari.day !== tanggalTerakhir) render();
+  }, 60000);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
   // Terjemahan ID ⇄ EN: tombol ID/EN di pojok kanan atas menerjemahkan
   // seluruh teks halaman (termasuk label harga live dan UI chat).
   var TEKS = {
@@ -1869,15 +1952,22 @@
       "Fishing for souls as RUDIARREAL. Daily missions, chests, and Chapel raffle tickets chased every day to keep the streak alive.",
     "Mining horseshoe tiap epoch dan check-in harian. Claim dilakukan menjelang burn, supaya hasilnya terkumpul dulu.":
       "Mining horseshoes every epoch with daily check-ins. Claims happen right before the burn, so the rewards pile up first.",
-    "Snapshot terakhir": "Latest snapshot",
-    "Angka-angka game crypto per 28 Desember 2026 — bukti streak yang masih menyala.":
-      "My crypto game numbers as of December 28, 2026 — proof the streak is still burning.",
-    "Level The Crypt, kurang 60 XP ke level 15": "The Crypt level, 60 XP away from level 15",
-    "2.790": "2,790",
-    "Poin The Crypt, streak 18 hari": "The Crypt points, 18-day streak",
+    "Snapshot otomatis": "Automatic snapshot",
+    "OTOMATIS": "AUTOMATIC",
+    "The Crypt dan DarkHorse Genesis,": "The Crypt and DarkHorse Genesis,",
+    "diperbarui otomatis tiap hari": "updated automatically every day",
+    "mengikuti tanggal WITA — streak bertambah sendiri setiap hari berganti, tanpa perlu edit manual.":
+      "by the WITA date — the streaks advance on their own as each day rolls over, no manual edits needed.",
+    "Level The Crypt (Wraithborn)": "The Crypt level (Wraithborn)",
+    "2.875": "2,875",
+    "Poin The Crypt per 29 Desember 2026, streak 19 hari":
+      "The Crypt points as of December 29, 2026, 19-day streak",
     "hari": "days",
     "Streak check-in DarkHorse Genesis": "DarkHorse Genesis check-in streak",
-    "Tiket raffle Chapel terkumpul": "Chapel raffle tickets collected",
+    "Tiket Chapel tersimpan (1 Hunter + 17 Whitelist)":
+      "Chapel tickets held (1 Hunter + 17 Whitelist)",
+    "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level & poin dari catatan terakhir 29 Desember 2026.":
+      "Automatic every day (WITA) — streaks counted through today. Level & points from the last verified record, December 29, 2026.",
     "Harga BTC & SOL live": "Live BTC & SOL prices",
     "Harga Bitcoin dan Solana": "Bitcoin and Solana prices",
     "langsung dari pasar (Binance)": "straight from the market (Binance)",
@@ -1920,8 +2010,8 @@
     "Semua": "All",
     "Game crypto": "Crypto games",
     "Quest & komunitas": "Quests & community",
-    "Level 14 · 2.790 poin · streak 18 hari.": "Level 14 · 2,790 points · 18-day streak.",
-    "Mining horseshoe, check-in streak 59 hari.": "Horseshoe mining, 59-day check-in streak.",
+    "Level 15 · 2.875 poin · streak 19 hari.": "Level 15 · 2,875 points · 19-day streak.",
+    "Mining horseshoe, check-in streak 60 hari.": "Horseshoe mining, 60-day check-in streak.",
     "Tempat quest, giveaway, dan post bullish harian.": "Where the quests, giveaways, and daily bullish posts happen.",
     "Grup quest dan pengumuman airdrop.": "Quest groups and airdrop announcements.",
     "Nama yang sama untuk bounty dan quest.": "The same name for bounties and quests.",
