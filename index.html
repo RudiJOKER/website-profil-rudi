@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
 <style>
   /* ===== Mode normal: neon crypto modern ===== */
   :root{
@@ -279,42 +280,14 @@
   .chart-tip.show{opacity:1}
   @media (max-width:560px){ .harga-status{margin-left:0;width:100%} }
 
-  /* ---------- swap jual beli Jupiter (jup.ag) ---------- */
-  .swap-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
-  .swap-brand{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-  .swap-brand .sponsor-logo{width:64px;height:64px;border-radius:16px}
-  .swap-brand b{display:block;font-size:20px;line-height:1.25}
-  .swap-brand span{color:var(--cyan);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:700}
-  .swap-info p{color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:36em}
-  .swap-info p strong{color:var(--ink)}
-  .swap-cek{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:13px}
-  .swap-cek li{position:relative;padding-left:34px;color:var(--muted);line-height:1.6;max-width:36em}
-  .swap-cek li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;
-    display:grid;place-items:center;border-radius:50%;font-size:12.5px;font-weight:800;
-    color:var(--on-grad);background:var(--grad);box-shadow:var(--glow)}
-  /* Kotak swap diperpanjang ke samping (290×260 desktop, 310×270 HP),
-     tingginya tetap; plugin di dalamnya dirender dua kali lebar kotak
-     lalu diskala 0,5 supaya seluruh tampilan swap tetap utuh dan
-     bisa diketuk, tapi ruang mendatarnya jauh lebih lega. */
-  .swap-card{position:relative;overflow:hidden;width:290px;max-width:100%;height:260px;
-    border:1px solid var(--line-strong);border-radius:12px;
-    background:var(--card);box-shadow:0 0 44px rgba(0,213,255,.16),var(--shadow)}
-  .swap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:3;
-    background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));pointer-events:none}
-  #jupiter-plugin{width:580px;height:520px;transform:scale(.5);transform-origin:top left}
-  .swap-status{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;
-    padding:14px;background:var(--card);color:var(--muted);line-height:1.6;
-    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
-  .swap-status.selesai{display:none}
-  @media (max-width:900px){
-    .swap-grid{grid-template-columns:1fr;gap:26px}
-    .swap-card{width:300px;height:260px;margin:0 auto}
-    #jupiter-plugin{width:600px}
-  }
-  @media (max-width:560px){
-    .swap-card{width:min(310px,100%);height:270px}
-    #jupiter-plugin{width:620px;height:540px}
-  }
+  /* ---------- swap Jupiter (ukuran normal, tanpa link keluar) ---------- */
+  .swap-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+    background:var(--card);box-shadow:var(--shadow);padding:clamp(18px,3.5vw,28px)}
+  .swap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet))}
+  .swap-target{width:100%;max-width:440px;height:600px;margin:0 auto}
+  .swap-note{color:var(--muted);font-size:13.5px;line-height:1.6;margin:18px auto 0;max-width:440px;text-align:center}
+  html[data-theme="hacker"] .swap-card{border-radius:6px}
 
   .closing{position:relative;overflow:hidden;margin:84px 0 0;text-align:center;
     padding:clamp(38px,6vw,58px);border-radius:24px;
@@ -455,7 +428,6 @@
     background:var(--green);box-shadow:0 0 10px var(--green);animation:kedip 1s steps(1) infinite}
   html[data-theme="hacker"] .card,html[data-theme="hacker"] .row,html[data-theme="hacker"] .stat,
   html[data-theme="hacker"] .harga-card,html[data-theme="hacker"] .sponsor,html[data-theme="hacker"] .closing,
-  html[data-theme="hacker"] .swap-card,
   html[data-theme="hacker"] .sponsor-marquee,html[data-theme="hacker"] .chat-panel{border-radius:6px}
   html[data-theme="hacker"] .btn,html[data-theme="hacker"] .mini,html[data-theme="hacker"] .filter,
   html[data-theme="hacker"] .theme-toggle,html[data-theme="hacker"] .lang-toggle,
@@ -522,7 +494,6 @@
         <a class="btn btn-solid" href="#akun">Lihat semua akun
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a>
         <a class="btn btn-ghost" href="#riwayat">Riwayat game crypto</a>
-        <a class="btn btn-ghost" href="#swap">Swap di Jupiter</a>
         <button class="btn btn-ghost" type="button" data-open-chat>
           <span class="bot-wrap" aria-hidden="true"><img src="assets/logo-didi.webp" width="26" height="26" alt="" /><img class="mata-kedip" src="assets/logo-didi-kedip.webp" width="26" height="26" alt="" /></span>
           Chat dengan Monyet Didi</button>
@@ -616,26 +587,14 @@
     <p class="harga-note">Sumber: Binance (pasangan BTC/USDT &amp; SOL/USDT), diambil langsung dari browser-mu dan diperbarui otomatis tiap 10 detik selama halaman ini terbuka. Harga crypto bergerak terus — ini bukan saran investasi.</p>
   </section>
 
+
   <section id="swap">
-    <div class="sec-head"><h2>Swap jual beli Jupiter</h2></div>
-    <div class="swap-grid">
-      <div class="swap-info">
-        <div class="swap-brand">
-          <div class="sponsor-logo"><img src="assets/jupiter.jpg" width="400" height="400" alt="Logo Jupiter (jup.ag)" /></div>
-          <div><b>Jupiter</b><span>jup.ag · Solana</span></div>
-        </div>
-        <p>Tukar token Solana langsung di halaman ini lewat <strong>Jupiter (jup.ag)</strong> — agregator DEX yang mencarikan rute harga terbaik, tanpa pindah situs.</p>
-        <ul class="swap-cek">
-          <li>Hubungkan wallet Solana milikmu sendiri (Phantom, Solflare, dan sejenisnya). Seed phrase tidak pernah diminta di sini — jangan pernah membagikannya ke siapa pun.</li>
-          <li>Periksa ulang alamat mint token sebelum swap, terutama memecoin — banyak token palsu dengan nama dan logo mirip.</li>
-          <li>Harga dan slippage bergerak cepat. Ini bukan saran investasi — keputusan dan risikonya di tanganmu.</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://jup.ag" target="_blank" rel="noopener">Buka di jup.ag ↗</a>
-      </div>
-      <div class="swap-card">
-        <div id="jupiter-plugin" aria-label="Swap jual beli token Solana lewat Jupiter"></div>
-        <div class="swap-status" id="swapStatus" role="status">Memuat swap Jupiter…</div>
-      </div>
+    <div class="sec-head"><h2>Swap jual beli</h2></div>
+    <p class="sec-note">Tukar token Solana langsung dari halaman ini.</p>
+    <div class="swap-card">
+      <div class="swap-target" id="jupiter-plugin"></div>
+      <p class="swap-note" id="swapStatus">Memuat swap…</p>
+      <p class="swap-note">Hubungkan wallet Solana-mu, lalu periksa token, jumlah, dan biaya sebelum menyetujui transaksi. Jangan pernah membagikan seed phrase atau private key ke siapa pun.</p>
     </div>
   </section>
 
@@ -2172,72 +2131,6 @@
 <script>
 (function(){
   "use strict";
-  // Swap jual beli Jupiter (jup.ag): plugin resmi Jupiter dimuat saat
-  // bagian swap mendekati layar, lalu diinisialisasi mode integrated.
-  // Wallet pengunjung terhubung langsung ke Jupiter — halaman ini tidak
-  // pernah memegang kunci, seed phrase, atau menandatangani transaksi.
-  var target = document.getElementById("jupiter-plugin");
-  var status = document.getElementById("swapStatus");
-  if (!target || !status) return;
-  var sudahMuat = false;
-
-  function gagal(){
-    status.classList.remove("selesai");
-    status.textContent = "Swap belum termuat — periksa koneksi, atau buka langsung di jup.ag.";
-  }
-  function pantauRender(){
-    var percobaan = 0;
-    var timer = setInterval(function(){
-      percobaan++;
-      if (target.childNodes.length && target.offsetHeight > 0 &&
-          target.querySelector("*")) {
-        clearInterval(timer);
-        status.classList.add("selesai");
-      } else if (percobaan >= 40) {
-        clearInterval(timer);
-        gagal();
-      }
-    }, 300);
-  }
-  function muatPlugin(){
-    if (sudahMuat) return;
-    sudahMuat = true;
-    var skrip = document.createElement("script");
-    skrip.src = "https://plugin.jup.ag/plugin-v1.js";
-    skrip.setAttribute("data-preload", "");
-    skrip.onload = function(){
-      if (!window.Jupiter || !window.Jupiter.init) { gagal(); return; }
-      try {
-        window.Jupiter.init({
-          displayMode: "integrated",
-          integratedTargetId: "jupiter-plugin",
-          containerStyles: {
-            height: window.innerWidth <= 560 ? "540px" : "520px"
-          }
-        });
-        pantauRender();
-      } catch (e) { gagal(); }
-    };
-    skrip.onerror = gagal;
-    document.head.appendChild(skrip);
-  }
-
-  if ("IntersectionObserver" in window) {
-    var pengamat = new IntersectionObserver(function(entri){
-      if (entri.some(function(e){ return e.isIntersecting; })) {
-        pengamat.disconnect();
-        muatPlugin();
-      }
-    }, { rootMargin: "600px 0px" });
-    pengamat.observe(target);
-  } else {
-    muatPlugin();
-  }
-})();
-</script>
-<script>
-(function(){
-  "use strict";
   // Terjemahan ID ⇄ EN: tombol ID/EN di pojok kanan atas menerjemahkan
   // seluruh teks halaman (termasuk label harga live dan UI chat).
   var TEKS = {
@@ -2301,22 +2194,13 @@
       "Couldn't load live prices — retrying automatically…",
     "Sumber: Binance (pasangan BTC/USDT & SOL/USDT), diambil langsung dari browser-mu dan diperbarui otomatis tiap 10 detik selama halaman ini terbuka. Harga crypto bergerak terus — ini bukan saran investasi.":
       "Source: Binance (BTC/USDT & SOL/USDT pairs), fetched directly from your browser and updated automatically every 10 seconds while this page is open. Crypto prices move constantly — this is not investment advice.",
-    "Swap di Jupiter": "Swap on Jupiter",
-    "Swap jual beli Jupiter": "Buy & sell swap on Jupiter",
-    "Tukar token Solana langsung di halaman ini lewat":
-      "Swap Solana tokens right on this page through",
-    "— agregator DEX yang mencarikan rute harga terbaik, tanpa pindah situs.":
-      "— the DEX aggregator that finds the best-price route, without leaving this site.",
-    "Hubungkan wallet Solana milikmu sendiri (Phantom, Solflare, dan sejenisnya). Seed phrase tidak pernah diminta di sini — jangan pernah membagikannya ke siapa pun.":
-      "Connect your own Solana wallet (Phantom, Solflare, and the like). Your seed phrase is never asked for here — never share it with anyone.",
-    "Periksa ulang alamat mint token sebelum swap, terutama memecoin — banyak token palsu dengan nama dan logo mirip.":
-      "Double-check the token mint address before swapping, especially memecoins — many fake tokens copy names and logos.",
-    "Harga dan slippage bergerak cepat. Ini bukan saran investasi — keputusan dan risikonya di tanganmu.":
-      "Prices and slippage move fast. This is not investment advice — the decision and the risk are yours.",
-    "Buka di jup.ag ↗": "Open on jup.ag ↗",
-    "Memuat swap Jupiter…": "Loading Jupiter swap…",
-    "Swap belum termuat — periksa koneksi, atau buka langsung di jup.ag.":
-      "The swap didn't load — check your connection, or open jup.ag directly.",
+    "Swap jual beli": "Buy & sell swap",
+    "Tukar token Solana langsung dari halaman ini.": "Swap Solana tokens right from this page.",
+    "Memuat swap…": "Loading swap…",
+    "Swap siap — hubungkan wallet untuk mulai.": "Swap ready — connect your wallet to start.",
+    "Swap belum termuat — periksa koneksi, lalu muat ulang halaman ini.": "Swap didn't load — check your connection, then reload this page.",
+    "Hubungkan wallet Solana-mu, lalu periksa token, jumlah, dan biaya sebelum menyetujui transaksi. Jangan pernah membagikan seed phrase atau private key ke siapa pun.":
+      "Connect your Solana wallet, then check the tokens, amount, and fees before approving any transaction. Never share your seed phrase or private key with anyone.",
     "Akun crypto & username": "Crypto accounts & usernames",
     "Akun yang kupakai untuk game crypto, quest, dan komunitasnya.":
       "The accounts I use for crypto games, quests, and their communities.",
@@ -2366,8 +2250,6 @@
       "Profile photo of Rudi wearing a helmet and black face covering on red dirt under a clear sky",
     "Rentang chart harga": "Price chart range",
     "Saring akun": "Filter accounts",
-    "Logo Jupiter (jup.ag)": "Jupiter logo (jup.ag)",
-    "Swap jual beli token Solana lewat Jupiter": "Buy and sell Solana tokens via Jupiter",
     "Logo Airdrop Finder, bentuk biru dengan bintang oranye di sudut bawah":
       "Airdrop Finder logo, a blue shape with an orange star in the bottom corner",
     "Logo Airdrop Jack, tengkorak bertopi bajak laut dalam lingkaran di latar peach":
@@ -2486,6 +2368,30 @@
   tombolBahasa.forEach(function(b){
     b.addEventListener("click", function(){ setBahasa(b.getAttribute("data-lang")); });
   });
+})();
+</script>
+<script>
+(function(){
+  var status = document.getElementById("swapStatus");
+  var percobaan = 0;
+  function mulai(){
+    if (window.Jupiter && typeof window.Jupiter.init === "function") {
+      try {
+        window.Jupiter.init({
+          displayMode: "integrated",
+          integratedTargetId: "jupiter-plugin",
+          containerStyles: { width: "100%", height: "600px" }
+        });
+        if (status) status.textContent = "Swap siap — hubungkan wallet untuk mulai.";
+        return;
+      } catch (e) { /* lanjut ke percobaan berikutnya */ }
+    }
+    percobaan++;
+    if (percobaan < 40) { setTimeout(mulai, 250); return; }
+    if (status) status.textContent = "Swap belum termuat — periksa koneksi, lalu muat ulang halaman ini.";
+  }
+  if (document.readyState === "complete") mulai();
+  else window.addEventListener("load", mulai);
 })();
 </script>
 </body>
