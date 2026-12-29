@@ -361,8 +361,16 @@
   .msg .support-links a{background:var(--grad);color:var(--on-grad);border-color:transparent}
   .msg .msg-copy{margin-top:10px}
 
-  /* ---------- tombol mode gelap / terang ---------- */
-  .theme-toggle{position:fixed;top:16px;right:20px;z-index:62;display:inline-flex;align-items:center;gap:8px;
+  /* ---------- tombol bahasa + mode gelap / terang ---------- */
+  .top-controls{position:fixed;top:16px;right:20px;z-index:62;display:flex;align-items:center;gap:10px}
+  .lang-toggle{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px;
+    border-radius:999px;border:1px solid var(--line-strong);background:var(--card);box-shadow:var(--shadow)}
+  .lang-toggle button{min-height:36px;padding:7px 15px;border:0;border-radius:999px;background:transparent;
+    color:var(--muted);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:700;
+    transition:color .15s,box-shadow .15s}
+  .lang-toggle button:hover{color:var(--ink)}
+  .lang-toggle button[aria-pressed="true"]{background:var(--grad);color:var(--on-grad);box-shadow:var(--glow)}
+  .theme-toggle{display:inline-flex;align-items:center;gap:8px;
     min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid var(--line-strong);
     background:var(--card);color:var(--ink);font-weight:700;font-size:14px;
     box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
@@ -371,7 +379,11 @@
   .theme-toggle .icon-moon{display:none}
   html[data-theme="light"] .theme-toggle .icon-sun{display:none}
   html[data-theme="light"] .theme-toggle .icon-moon{display:block}
-  @media (max-width:560px){ .theme-toggle{top:12px;right:14px;padding:8px 14px;font-size:13px} }
+  @media (max-width:560px){
+    .top-controls{top:12px;right:14px;gap:8px}
+    .theme-toggle{padding:8px 14px;font-size:13px}
+    .lang-toggle button{padding:7px 12px}
+  }
 
   @media (max-width:900px){
     .hero{padding:92px 16px 68px}
@@ -393,11 +405,17 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Ganti ke mode terang">
-  <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-  <span id="themeToggleLabel">Mode terang</span>
-</button>
+<div class="top-controls">
+  <div class="lang-toggle" role="group" aria-label="Pilih bahasa">
+    <button type="button" data-lang="id" aria-pressed="true">ID</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Ganti ke mode terang">
+    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span id="themeToggleLabel">Mode terang</span>
+  </button>
+</div>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -467,6 +485,7 @@
     <p class="sec-note">Harga Bitcoin dan Solana <strong>langsung dari pasar (Binance)</strong> — dimuat saat halaman dibuka dan <strong>diperbarui otomatis tiap 10 detik</strong>, lengkap dengan chart-nya. Sentuh atau arahkan kursor ke chart untuk melihat harga pada titik tertentu.</p>
     <div class="harga-bar">
       <div class="harga-range" role="group" aria-label="Rentang chart harga">
+        <button type="button" data-range="15m" aria-pressed="false">15 Menit</button>
         <button type="button" data-range="24j" aria-pressed="true">24 Jam</button>
         <button type="button" data-range="7h" aria-pressed="false">7 Hari</button>
         <button type="button" data-range="30h" aria-pressed="false">30 Hari</button>
@@ -637,10 +656,11 @@
   var meta = document.getElementById("metaColorScheme");
   tombol.addEventListener("click", function(){
     var terang = document.documentElement.getAttribute("data-theme") !== "light";
+    var en = document.documentElement.lang === "en";
     document.documentElement.setAttribute("data-theme", terang ? "light" : "dark");
-    label.textContent = terang ? "Mode gelap" : "Mode terang";
+    label.textContent = terang ? (en ? "Dark mode" : "Mode gelap") : (en ? "Light mode" : "Mode terang");
     tombol.setAttribute("aria-pressed", terang ? "true" : "false");
-    tombol.setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
+    tombol.setAttribute("aria-label", terang ? (en ? "Switch to dark mode" : "Ganti ke mode gelap") : (en ? "Switch to light mode" : "Ganti ke mode terang"));
     if (meta) meta.setAttribute("content", terang ? "light" : "dark");
   });
 })();
@@ -679,7 +699,8 @@
       '<button class="mini copy" type="button">Salin username</button></div>';
     card.querySelector(".copy").addEventListener("click", function(){
       var teks = a.user;
-      function done(){ showToast("Username "+teks+" tersalin ✓"); }
+      var en = document.documentElement.lang === "en";
+      function done(){ showToast(en ? "Username "+teks+" copied ✓" : "Username "+teks+" tersalin ✓"); }
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(teks).then(done, function(){ fallback(); });
       } else { fallback(); }
@@ -688,7 +709,7 @@
         ta.value = teks; ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
         try { document.execCommand("copy"); done(); }
-        catch(e){ showToast("Gagal menyalin — catat manual ya: "+teks); }
+        catch(e){ showToast(en ? "Couldn't copy — note it down: "+teks : "Gagal menyalin — catat manual ya: "+teks); }
         document.body.removeChild(ta);
       }
     });
@@ -732,6 +753,16 @@
   function ringkasanLaporan(kendala){
     var lampiran = namaLampiran.length ? "\nLampiran: " + namaLampiran.join(", ") : "";
     var teksSalin = "Halo Rudi, saya butuh bantuan support.\nKendala: " + kendala + lampiran + "\nDari website profil Rudi";
+    if (document.documentElement.lang === "en") {
+      return "Here's your support report summary 📋\n<b>Issue:</b> " + escapeHtml(kendala) +
+        (namaLampiran.length ? "\n<b>Attachments:</b> " + escapeHtml(namaLampiran.join(", ")) : "") +
+        "\n\nTap <b>WhatsApp " + nomorWhatsApp + "</b> below to send this report straight to Rudi, <b>Send report" + (namaLampiran.length ? " + photo/video" : "") + "</b> to share it directly from your phone" + (namaLampiran.length ? " with the photo/video attached" : "") + ", or <b>Copy report</b> and paste it manually. (The report text itself stays in Indonesian for Rudi.)" + (namaLampiran.length ? " Photos/videos don't go through the WhatsApp button — use <b>Send report + photo/video</b> to attach them." : "") +
+        "\n<button class=\"msg-copy msg-share\" type=\"button\" data-copy=\"" + encodeURIComponent(teksSalin) + "\">Send report" + (namaLampiran.length ? " + photo/video" : "") + "</button> " +
+        "<button class=\"msg-copy\" type=\"button\" data-copy=\"" + encodeURIComponent(teksSalin) + "\">Copy report</button>" +
+        "<span class=\"support-links\"><a href=\"" + tautanWhatsApp + "?text=" + encodeURIComponent(teksSalin) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp " + nomorWhatsApp + " ↗</a>" +
+        "<a href=\"https://t.me/Rudiarreal\" target=\"_blank\" rel=\"noopener\">Telegram @Rudiarreal ↗</a>" +
+        "<a href=\"https://x.com/rudiarreal\" target=\"_blank\" rel=\"noopener\">X @rudiarreal ↗</a></span>";
+    }
     return "Siap, ini ringkasan laporan support-nya 📋\n<b>Kendala:</b> " + escapeHtml(kendala) +
       (namaLampiran.length ? "\n<b>Lampiran:</b> " + escapeHtml(namaLampiran.join(", ")) : "") +
       "\n\nKetuk <b>WhatsApp " + nomorWhatsApp + "</b> di bawah untuk mengirim teks laporan ini langsung ke Rudi, <b>Kirim laporan" + (namaLampiran.length ? " + foto/video" : "") + "</b> untuk membagikannya langsung dari HP-mu" + (namaLampiran.length ? " beserta foto/videonya" : "") + ", atau <b>Salin laporan</b> lalu tempel manual." + (namaLampiran.length ? " Foto/video belum ikut terkirim lewat tombol WhatsApp — pakai tombol <b>Kirim laporan + foto/video</b> untuk melampirkannya." : "") +
@@ -751,6 +782,10 @@
     return d;
   }
   function sapaAwal(){
+    if (document.documentElement.lang === "en") {
+      tambah("Hi! I'm <b>Monyet Didi</b> 👋\n<b>Ask me anything in your own words</b> — meanings, reasons, how to do things, ideas, captions/poems/greetings, math, translations, crypto, games, or just chat.\n\nNeed <b>support help</b>? Describe your issue here, or tap the 📎 button below to <b>send a photo/video</b> of the problem. What would you like to ask?", "bot");
+      return;
+    }
     tambah("Halo! Aku <b>Monyet Didi</b> 👋\n<b>Tanya bebas saja pakai kata-katamu sendiri</b> — pengertian, alasan, cara melakukan sesuatu, ide, buatkan caption/puisi/ucapan, hitung-hitungan, terjemahan, crypto, game, atau sekadar ngobrol.\n\nButuh <b>bantuan support</b>? Ceritakan kendalanya di sini, atau ketuk tombol 📎 di bawah untuk <b>kirim foto/video</b> bukti kendalanya. Mau tanya apa?", "bot");
   }
   function buka(){
@@ -855,7 +890,11 @@
     if (diterima){
       menungguLaporan = true;
       setTimeout(function(){
-        tambah((diterima > 1 ? diterima + " foto/video" : "Foto/video") + " sudah tampil di chat ini. 📎\nSekarang <b>ceritakan kendalanya</b> dalam satu pesan — misalnya tombol/link apa yang bermasalah dan muncul error apa. Nanti kubuatkan ringkasan laporan support-nya untuk dikirim ke Rudi.", "bot");
+        if (document.documentElement.lang === "en") {
+          tambah((diterima > 1 ? diterima + " photos/videos are" : "Your photo/video is") + " now in this chat. 📎\nNow <b>describe the issue</b> in one message — for example which button/link is broken and what error appears. I'll prepare a support report summary to send to Rudi.", "bot");
+        } else {
+          tambah((diterima > 1 ? diterima + " foto/video" : "Foto/video") + " sudah tampil di chat ini. 📎\nSekarang <b>ceritakan kendalanya</b> dalam satu pesan — misalnya tombol/link apa yang bermasalah dan muncul error apa. Nanti kubuatkan ringkasan laporan support-nya untuk dikirim ke Rudi.", "bot");
+        }
         input.focus();
       }, 450);
     }
@@ -877,6 +916,43 @@
     // ---------- pemilik / siapa Rudi: jawab singkat sesuai permintaan pemilik website ----------
     if (/(siapa (pemilik|owner)|pemilik(nya|mu)? (anda|kamu|bot|website|situs|web)( ini)?( siapa)?|pemilik(nya|mu)? siapa|(anda|kamu|bot|website|situs|web)( ini)? (milik|punya|dimiliki) siapa|punya siapa|dimiliki( oleh)? siapa|owner(nya|mu)?( (anda|kamu|bot|website|situs|web)( ini)?)? siapa|yang punya (anda|kamu|bot|website|situs|web)( ini)? siapa|siapa (itu |sih |yang namanya )?(rudiarreal|rudi)\b|(rudiarreal|rudi)( itu)? siapa)/.test(t)) {
       return "Rudiarreal pemilik website ini";
+    }
+
+    // ---------- mode EN: jawab pertanyaan umum dalam Bahasa Inggris ----------
+    if (document.documentElement.lang === "en") {
+      var tautanSupportEn = "<span class=\"support-links\"><a href=\"" + tautanWhatsApp + "?text=" + encodeURIComponent("Halo Rudi, saya butuh bantuan support.") + "\" target=\"_blank\" rel=\"noopener\">WhatsApp " + nomorWhatsApp + " ↗</a><a href=\"https://t.me/Rudiarreal\" target=\"_blank\" rel=\"noopener\">Telegram @Rudiarreal ↗</a><a href=\"https://x.com/rudiarreal\" target=\"_blank\" rel=\"noopener\">X @rudiarreal ↗</a></span>";
+      if (/(who is rudi|who owns|website owner|owner of (this|the) (website|site|bot))/.test(t)) {
+        return "Rudiarreal owns this website";
+      }
+      if (/(price|how much).*(btc|bitcoin|sol|solana)|\b(btc|bitcoin|sol|solana)\b.*(price|worth)/.test(t)) {
+        return "Check the <b>Live BTC &amp; SOL prices</b> section on this page 📈 — prices come straight from Binance, update every 10 seconds, and you can switch the chart between 15 minutes, 24 hours, 7 days, and 30 days.";
+      }
+      if (/(send|upload|attach).*(photo|picture|image|video|screenshot)/.test(t)) {
+        return "Sure! 📎 Tap the <b>attachment (📎)</b> button at the bottom left of this chat and pick a photo or video — up to 3 files, each under 25 MB.\nThen describe the issue and I'll prepare a support report summary for Rudi.";
+      }
+      if (/\b(help|support|problem|issue|error|bug|contact)\b/.test(t)) {
+        return "I can help with <b>support</b> too 🛟 Describe your issue here.\n\nTo get it handled quickly:\n1) Tap 📎 to <b>send a photo/video</b> of the problem.\n2) Write the issue in one message (or start with <b>laporan: ...</b>).\n3) I'll prepare a summary you can copy and send to Rudi:\n" + tautanSupportEn;
+      }
+      if (/(accounts?|usernames?|socials?|social media)/.test(t)) {
+        return "Rudi's accounts are listed in the <b>Crypto accounts &amp; usernames</b> section on this page — The Crypt as RUDIARREAL, DarkHorse Genesis and X as @rudiarreal, Telegram @Rudiarreal, and rudiarreal on Zealy, TaskOn, and Discord. Tap <b>Copy username</b> or <b>Open</b> on any card.";
+      }
+      if (/(seed|private key|recovery phrase|mnemonic)/.test(t)) {
+        return "<b>Never share your seed phrase or private key with anyone</b> — including anyone claiming to be an admin or support. 🔒 Whoever has it can drain your wallet. Keep it offline, never in photos or chats.";
+      }
+      if (/what is (an? )?(airdrop)/.test(t)) return "An <b>airdrop</b> is a free token distribution from a crypto project, usually for early users or quest participants. Its value is never guaranteed, and fake airdrop sites are common — always check the project's official accounts. 🪂";
+      if (/what is (an? )?(quest|bounty)/.test(t)) return "A <b>quest or bounty</b> is a task from a crypto project — following official accounts, reposting, or trying a testnet — rewarded with points, tokens, or a raffle entry. Stay safe: use official links, prefer free tasks with no deposit, and never sign unclear transactions. ✅";
+      if (/what is (an? )?(memecoin|meme coin)/.test(t)) return "A <b>memecoin</b> is a meme/community-themed token whose price swings wildly; many end in rug pulls. Treat any money in one as money you can lose. ⚠️";
+      if (/what is (an? )?(nft)/.test(t)) return "An <b>NFT</b> is a unique token on a blockchain representing ownership of a digital asset. Prices are very volatile — beware of fake mints.";
+      if (/what is (an? )?(blockchain)/.test(t)) return "A <b>blockchain</b> is a digital ledger spread across many computers. Recorded transactions are hard to change and can be verified by anyone through a block explorer. 🔗";
+      if (/what is (bitcoin|btc)/.test(t)) return "<b>Bitcoin (BTC)</b> is the first cryptocurrency: decentralized digital money with a maximum supply of 21 million. ₿";
+      if (/what is (solana|sol)/.test(t)) return "<b>Solana (SOL)</b> is a blockchain known for speed and low fees, widely used for tokens, NFTs, and memecoins. Phantom is a popular wallet for it.";
+      if (/(how are you|how's it going)/.test(t)) return "I'm doing great, ready to chat! 😊 How about you — feeling energetic, relaxed, or in need of entertainment?";
+      if (/(^|\s)(hello|hi|hey|gm)(\s|!|\.|,|$)/.test(t)) return "Hello! I'm <b>Monyet Didi</b> 👋 Ask me about Rudi's accounts, live BTC &amp; SOL prices, crypto basics, or support — or just chat.";
+      if (/(thank|thanks)/.test(t)) return "You're welcome! Happy to help. 😊 Anything else?";
+      if (/(bye|goodbye|see you)/.test(t)) return "See you! Take care and keep your spirits up. 👋";
+      if (!/\b(apa|apakah|bagaimana|gimana|kenapa|mengapa|kapan|siapa|berapa|cara|yang|dan|tolong|aku|saya|kamu|tidak|nggak|mau|bisa|buatkan|jelaskan|tentang)\b/.test(t)) {
+        return "I chat mostly in Indonesian, so I might miss the details of that one. 🙏 In English I can help with <b>Rudi's accounts, live BTC &amp; SOL prices, crypto basics (airdrop, quest, wallet safety), and support</b> — or switch the page back to ID and ask me anything in Indonesian.";
+      }
     }
 
     // ---------- nama: Rudi itu pemilik bot, bukan orang yang bertanya ----------
@@ -1459,7 +1535,7 @@
     input.value = "";
     busy = true; sendBtn.disabled = true;
     var typing = document.createElement("div");
-    typing.className = "typing"; typing.setAttribute("aria-label", "Monyet Didi sedang mengetik");
+    typing.className = "typing"; typing.setAttribute("aria-label", document.documentElement.lang === "en" ? "Monyet Didi is typing" : "Monyet Didi sedang mengetik");
     typing.innerHTML = "<i></i><i></i><i></i>";
     setTimeout(function(){ msgs.appendChild(typing); scrollBawah(); }, 250);
     var jawaban;
@@ -1491,6 +1567,7 @@
   // halaman dibuka, lalu diperbarui otomatis tiap 10 detik.
   var HOSTS = ["https://data-api.binance.vision/api/v3/", "https://api.binance.com/api/v3/"];
   var RANGES = {
+    "15m": { interval: "1m", limit: 15 },
     "24j": { interval: "1h", limit: 24 },
     "7h":  { interval: "4h", limit: 42 },
     "30h": { interval: "1d", limit: 30 }
@@ -1521,31 +1598,37 @@
   });
   if (!cards.length) return;
 
+  function en(){ return document.documentElement.lang === "en"; }
+  function locale(){ return en() ? "en-US" : "id-ID"; }
   function fmtUSD(n){
-    return "$" + n.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return "$" + n.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function fmtAxis(n){
-    if (n >= 1000) return "$" + Math.round(n / 1000).toLocaleString("id-ID") + "rb";
-    return "$" + n.toLocaleString("id-ID", { maximumFractionDigits: n < 10 ? 2 : 0 });
+    if (n >= 1000) return "$" + Math.round(n / 1000).toLocaleString(locale()) + (en() ? "k" : "rb");
+    return "$" + n.toLocaleString(locale(), { maximumFractionDigits: n < 10 ? 2 : 0 });
   }
   function fmtSigned(n){
     return (n >= 0 ? "+" : "−") + fmtUSD(Math.abs(n));
   }
   function fmtPct(n){
-    return (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2).replace(".", ",") + "%";
+    var s = Math.abs(n).toFixed(2);
+    if (!en()) s = s.replace(".", ",");
+    return (n >= 0 ? "+" : "−") + s + "%";
   }
-  var jamWita = new Intl.DateTimeFormat("id-ID", {
-    timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  });
+  function jamSekarang(){
+    return new Intl.DateTimeFormat(locale(), {
+      timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date()).replace(/:/g, ".");
+  }
   function labelWaktu(t){
     var d = new Date(t);
-    if (rangeAktif === "24j") {
-      return new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", hour12: false }).format(d).replace(":", ".");
+    if (rangeAktif === "24j" || rangeAktif === "15m") {
+      return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", hour12: false }).format(d).replace(":", ".");
     }
-    return new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short" }).format(d);
+    return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Makassar", day: "numeric", month: "short" }).format(d);
   }
   function labelPenuh(t){
-    return new Intl.DateTimeFormat("id-ID", {
+    return new Intl.DateTimeFormat(locale(), {
       timeZone: "Asia/Makassar", day: "numeric", month: "short",
       hour: "2-digit", minute: "2-digit", hour12: false
     }).format(new Date(t)).replace(":", ".") + " WITA";
@@ -1585,7 +1668,7 @@
     function Y(v){ return T + (1 - (v - min) / (max - min)) * plotH; }
     var naik = pts[pts.length - 1].c >= pts[0].c;
     var s = '<svg class="chart' + (naik ? "" : " down") + '" viewBox="0 0 ' + W + " " + H +
-      '" role="img" aria-label="Chart harga ' + card.name + ' live">';
+      '" role="img" aria-label="' + (en() ? "Live " + card.name + " price chart" : "Chart harga " + card.name + " live") + '">';
     for (var g = 0; g <= 4; g++) {
       var v = min + (max - min) * g / 4, y = Y(v);
       s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" class="chart-grid"/>' +
@@ -1650,7 +1733,7 @@
     card.badgeText.textContent = "LIVE";
     card.priceEl.textContent = fmtUSD(price);
     card.changeEl.textContent = (pct >= 0 ? "▲ " : "▼ ") + fmtPct(pct) +
-      " dalam 24 jam (" + fmtSigned(chg) + ")";
+      (en() ? " in 24h (" : " dalam 24 jam (") + fmtSigned(chg) + ")";
     card.changeEl.classList.toggle("down", pct < 0);
     card.openEl.textContent = fmtUSD(parseFloat(d.openPrice));
     card.highEl.textContent = fmtUSD(parseFloat(d.highPrice));
@@ -1681,7 +1764,7 @@
     }).catch(function(){
       card.badgeEl.classList.remove("offline");
       card.badgeEl.classList.add("error");
-      card.badgeText.textContent = "TERPUTUS";
+      card.badgeText.textContent = en() ? "OFFLINE" : "TERPUTUS";
       return false;
     });
   }
@@ -1694,23 +1777,24 @@
       .then(function(hasil){
         sedangMemuat = false;
         var ada = hasil.some(function(x){ return x; });
-        var jam = jamWita.format(new Date()).replace(/:/g, ".");
+        var jam = jamSekarang();
         if (ada) {
           pernahBerhasil = true;
           statusEl.classList.remove("error");
-          statusText.textContent = "Live — diperbarui pukul " + jam +
-            " WITA · otomatis tiap 10 detik";
+          statusText.textContent = en()
+            ? "Live — updated at " + jam + " WITA · auto-refresh every 10 seconds"
+            : "Live — diperbarui pukul " + jam + " WITA · otomatis tiap 10 detik";
         } else {
           statusEl.classList.add("error");
           statusText.textContent = pernahBerhasil
-            ? "Koneksi terputus — menampilkan data terakhir, mencoba lagi otomatis…"
-            : "Gagal memuat harga live — mencoba lagi otomatis…";
+            ? (en() ? "Connection lost — showing the last data, retrying automatically…" : "Koneksi terputus — menampilkan data terakhir, mencoba lagi otomatis…")
+            : (en() ? "Couldn't load live prices — retrying automatically…" : "Gagal memuat harga live — mencoba lagi otomatis…");
           cards.forEach(function(c){
             if (c.prevPrice === null) {
               c.priceEl.textContent = "—";
-              c.changeEl.textContent = "Harga live belum termuat";
+              c.changeEl.textContent = en() ? "Live price not loaded yet" : "Harga live belum termuat";
               if (!c.points.length) {
-                c.chartEl.innerHTML = '<div class="chart-loading">Chart belum termuat — periksa koneksi, lalu ketuk “Perbarui sekarang”.</div>';
+                c.chartEl.innerHTML = '<div class="chart-loading">' + (en() ? "Chart not loaded yet — check your connection, then tap “Refresh now”." : "Chart belum termuat — periksa koneksi, lalu ketuk “Perbarui sekarang”.") + '</div>';
               }
             }
           });
@@ -1726,17 +1810,21 @@
       btn.setAttribute("aria-pressed", "true");
       rangeAktif = btn.getAttribute("data-range");
       cards.forEach(function(c){
-        c.chartEl.innerHTML = '<div class="chart-loading">Memuat chart…</div>';
+        c.chartEl.innerHTML = '<div class="chart-loading">' + (en() ? "Loading chart…" : "Memuat chart…") + '</div>';
       });
       perbarui(true);
     });
   });
   document.getElementById("hargaRefresh").addEventListener("click", function(){
-    statusText.textContent = "Memperbarui harga live…";
+    statusText.textContent = en() ? "Refreshing live prices…" : "Memperbarui harga live…";
     perbarui(true);
   });
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) perbarui(true);
+  });
+  window.addEventListener("bahasaBerubah", function(){
+    cards.forEach(function(c){ if (c.points.length) gambarChart(c); });
+    perbarui(true);
   });
 
   perbarui(true);
@@ -1745,6 +1833,246 @@
     tick++;
     perbarui(tick % 6 === 0); // harga tiap 10 detik, chart disegarkan tiap 60 detik
   }, 10000);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  // Terjemahan ID ⇄ EN: tombol ID/EN di pojok kanan atas menerjemahkan
+  // seluruh teks halaman (termasuk label harga live dan UI chat).
+  var TEKS = {
+    "Mode terang": "Light mode",
+    "Mode gelap": "Dark mode",
+    "Halo, selamat datang di profilku": "Hi, welcome to my profile",
+    "Halo, aku": "Hi, I'm",
+    "dari": "from",
+    "Bulukumba, Sulawesi Selatan": "Bulukumba, South Sulawesi",
+    "Di sini aku mencatat riwayatku di": "Here I keep track of my journey in",
+    "game crypto": "crypto games",
+    "— quest, bounty, mining, dan progresnya dari waktu ke waktu. Santai saja — mampir, lihat-lihat, dan sapa kalau ketemu.":
+      "— quests, bounties, mining, and my progress over time. Take it easy — stop by, look around, and say hi if we cross paths.",
+    "Lihat semua akun": "See all my accounts",
+    "Riwayat game crypto": "Crypto game history",
+    "Chat dengan Monyet Didi": "Chat with Monyet Didi",
+    "Fokus game crypto": "Focused on crypto games",
+    "Jejakku di game dan quest crypto — yang lagi kujalani dan progresnya sejauh ini.":
+      "My trail through crypto games and quests — what I'm working on and how far I've come.",
+    "Bounty, quest, dan airdrop di Zealy, TaskOn, dan X — dikerjakan satu per satu, tanpa deposit, tanpa tanda tangan sembarangan. Sesekali juga memantau memecoin.":
+      "Bounties, quests, and airdrops on Zealy, TaskOn, and X — done one by one, no deposits, no careless signatures. I also keep an eye on memecoins now and then.",
+    "Memancing jiwa sebagai RUDIARREAL. Misi harian, chest, dan tiket raffle Chapel dikejar tiap hari demi menjaga streak.":
+      "Fishing for souls as RUDIARREAL. Daily missions, chests, and Chapel raffle tickets chased every day to keep the streak alive.",
+    "Mining horseshoe tiap epoch dan check-in harian. Claim dilakukan menjelang burn, supaya hasilnya terkumpul dulu.":
+      "Mining horseshoes every epoch with daily check-ins. Claims happen right before the burn, so the rewards pile up first.",
+    "Snapshot terakhir": "Latest snapshot",
+    "Angka-angka game crypto per 28 Desember 2026 — bukti streak yang masih menyala.":
+      "My crypto game numbers as of December 28, 2026 — proof the streak is still burning.",
+    "Level The Crypt, kurang 60 XP ke level 15": "The Crypt level, 60 XP away from level 15",
+    "2.790": "2,790",
+    "Poin The Crypt, streak 18 hari": "The Crypt points, 18-day streak",
+    "hari": "days",
+    "Streak check-in DarkHorse Genesis": "DarkHorse Genesis check-in streak",
+    "Tiket raffle Chapel terkumpul": "Chapel raffle tickets collected",
+    "Harga BTC & SOL live": "Live BTC & SOL prices",
+    "Harga Bitcoin dan Solana": "Bitcoin and Solana prices",
+    "langsung dari pasar (Binance)": "straight from the market (Binance)",
+    "— dimuat saat halaman dibuka dan": "— loaded when the page opens and",
+    "diperbarui otomatis tiap 10 detik": "updated automatically every 10 seconds",
+    ", lengkap dengan chart-nya. Sentuh atau arahkan kursor ke chart untuk melihat harga pada titik tertentu.":
+      ", charts included. Touch or hover over a chart to see the price at any point.",
+    "15 Menit": "15 Minutes",
+    "24 Jam": "24 Hours",
+    "7 Hari": "7 Days",
+    "30 Hari": "30 Days",
+    "↻ Perbarui sekarang": "↻ Refresh now",
+    "Memuat harga live…": "Loading live prices…",
+    "Memperbarui harga live…": "Refreshing live prices…",
+    "MEMUAT": "LOADING",
+    "TERPUTUS": "OFFLINE",
+    "Memuat…": "Loading…",
+    "Memuat perubahan 24 jam…": "Loading 24-hour change…",
+    "Memuat chart…": "Loading chart…",
+    "Buka (24j)": "Open (24h)",
+    "Tertinggi (24j)": "High (24h)",
+    "Terendah (24j)": "Low (24h)",
+    "Tutup kemarin": "Previous close",
+    "Harga live belum termuat": "Live price not loaded yet",
+    "Chart belum termuat — periksa koneksi, lalu ketuk “Perbarui sekarang”.":
+      "Chart not loaded yet — check your connection, then tap “Refresh now”.",
+    "Koneksi terputus — menampilkan data terakhir, mencoba lagi otomatis…":
+      "Connection lost — showing the last data, retrying automatically…",
+    "Gagal memuat harga live — mencoba lagi otomatis…":
+      "Couldn't load live prices — retrying automatically…",
+    "Sumber: Binance (pasangan BTC/USDT & SOL/USDT), diambil langsung dari browser-mu dan diperbarui otomatis tiap 10 detik selama halaman ini terbuka. Harga crypto bergerak terus — ini bukan saran investasi.":
+      "Source: Binance (BTC/USDT & SOL/USDT pairs), fetched directly from your browser and updated automatically every 10 seconds while this page is open. Crypto prices move constantly — this is not investment advice.",
+    "Akun crypto & username": "Crypto accounts & usernames",
+    "Akun yang kupakai untuk game crypto, quest, dan komunitasnya. Ketuk":
+      "The accounts I use for crypto games, quests, and their communities. Tap",
+    "Salin": "Copy",
+    "untuk menyalin username-nya, atau": "to copy a username, or",
+    "Buka": "Open",
+    "untuk langsung ke profilnya.": "to go straight to the profile.",
+    "Semua": "All",
+    "Game crypto": "Crypto games",
+    "Quest & komunitas": "Quests & community",
+    "Level 14 · 2.790 poin · streak 18 hari.": "Level 14 · 2,790 points · 18-day streak.",
+    "Mining horseshoe, check-in streak 59 hari.": "Horseshoe mining, 59-day check-in streak.",
+    "Tempat quest, giveaway, dan post bullish harian.": "Where the quests, giveaways, and daily bullish posts happen.",
+    "Grup quest dan pengumuman airdrop.": "Quest groups and airdrop announcements.",
+    "Nama yang sama untuk bounty dan quest.": "The same name for bounties and quests.",
+    "Buka ↗": "Open ↗",
+    "Salin username": "Copy username",
+    "Terima kasih kepada": "Thanks to",
+    "Komunitas yang menemani perjalanan crypto hunting-ku.":
+      "The communities keeping me company on my crypto hunting journey.",
+    "Komunitas": "Community",
+    "Mampir, jangan sungkan.": "Come say hi, don't be shy.",
+    "Kalau ketemu username-username di atas di quest, game crypto, atau kolom komentar — itu aku. Sapa saja, siapa tahu bisa saling bantu quest berikutnya.":
+      "If you run into the usernames above in a quest, a crypto game, or a comment section — that's me. Say hi, maybe we can help each other with the next quest.",
+    "Sapa di X — @rudiarreal": "Say hi on X — @rudiarreal",
+    "Dibuat 28 Desember 2026": "Made on December 28, 2026",
+    "Tanya / Support": "Ask / Support",
+    // sapaan & tombol di dalam chat Monyet Didi
+    "Halo! Aku": "Hi! I'm",
+    "Tanya bebas saja pakai kata-katamu sendiri": "Ask me anything in your own words",
+    "— pengertian, alasan, cara melakukan sesuatu, ide, buatkan caption/puisi/ucapan, hitung-hitungan, terjemahan, crypto, game, atau sekadar ngobrol. Butuh":
+      "— meanings, reasons, how to do things, ideas, captions/poems/greetings, math, translations, crypto, games, or just chat. Need",
+    "bantuan support": "support help",
+    "? Ceritakan kendalanya di sini, atau ketuk tombol 📎 di bawah untuk":
+      "? Describe your issue here, or tap the 📎 button below to",
+    "kirim foto/video": "send a photo/video",
+    "bukti kendalanya. Mau tanya apa?": "of the problem. What would you like to ask?",
+    "Salin laporan": "Copy report",
+    "Kirim laporan": "Send report",
+    "Kirim laporan + foto/video": "Send report + photo/video",
+    "Laporan tersalin ✓": "Report copied ✓",
+    "Laporan dibagikan ✓": "Report shared ✓"
+  };
+  var ATRIBUT = {
+    "Pilih bahasa": "Choose language",
+    "Ganti ke mode terang": "Switch to light mode",
+    "Ganti ke mode gelap": "Switch to dark mode",
+    "Foto profil Rudi memakai helm dan penutup wajah hitam di lahan tanah merah di bawah langit cerah":
+      "Profile photo of Rudi wearing a helmet and black face covering on red dirt under a clear sky",
+    "Rentang chart harga": "Price chart range",
+    "Saring akun": "Filter accounts",
+    "Logo Airdrop Finder, bentuk biru dengan bintang oranye di sudut bawah":
+      "Airdrop Finder logo, a blue shape with an orange star in the bottom corner",
+    "Logo Airdrop Jack, tengkorak bertopi bajak laut dalam lingkaran di latar peach":
+      "Airdrop Jack logo, a skull in a pirate hat inside a circle on a peach background",
+    "Sponsor: Solana, Bonk, Wen, dan Jupiter": "Sponsors: Solana, Bonk, Wen, and Jupiter",
+    "Tanya atau minta bantuan support": "Ask a question or get support",
+    "Chat dengan Monyet Didi": "Chat with Monyet Didi",
+    "Logo Monyet Didi, bot Muse Rudi": "Monyet Didi logo, Rudi's Muse bot",
+    "Bersihkan chat": "Clear chat",
+    "Tutup chat": "Close chat",
+    "Kirim foto atau video": "Send a photo or video",
+    "Pilih foto atau video": "Choose a photo or video",
+    "Tanya bebas / ceritakan kendala…": "Ask anything / describe your issue…",
+    "Tulis pertanyaan bebas atau kendala support untuk Monyet Didi":
+      "Type a question or describe a support issue for Monyet Didi",
+    "Kirim pesan": "Send message",
+    "Chart harga Bitcoin live": "Live Bitcoin price chart",
+    "Chart harga Solana live": "Live Solana price chart"
+  };
+  var POLA = [
+    [/^Live — diperbarui pukul (.+) WITA · otomatis tiap 10 detik$/,
+     "Live — updated at $1 WITA · auto-refresh every 10 seconds",
+     /^Live — updated at (.+) WITA · auto-refresh every 10 seconds$/,
+     "Live — diperbarui pukul $1 WITA · otomatis tiap 10 detik"],
+    [/^([▲▼] .+) dalam 24 jam (\(.+\))$/, "$1 in 24h $2",
+     /^([▲▼] .+) in 24h (\(.+\))$/, "$1 dalam 24 jam $2"],
+    [/^Username (.+) tersalin ✓$/, "Username $1 copied ✓",
+     /^Username (.+) copied ✓$/, "Username $1 tersalin ✓"]
+  ];
+  function balik(peta){
+    var hasil = {};
+    Object.keys(peta).forEach(function(k){ hasil[peta[k]] = k; });
+    return hasil;
+  }
+  var TEKS_EN = balik(TEKS), ATRIBUT_EN = balik(ATRIBUT);
+  var sedangMenerjemahkan = false;
+
+  function terjemahkanTeksNode(node, keEn){
+    var asli = node.nodeValue;
+    if (!asli || !asli.trim()) return;
+    var inti = asli.trim().replace(/\s+/g, " ");
+    var peta = keEn ? TEKS : TEKS_EN;
+    var hasil = peta[inti];
+    if (!hasil) {
+      for (var i = 0; i < POLA.length; i++) {
+        var pola = keEn ? POLA[i][0] : POLA[i][2];
+        var ganti = keEn ? POLA[i][1] : POLA[i][3];
+        if (pola.test(inti)) { hasil = inti.replace(pola, ganti); break; }
+      }
+    }
+    if (!hasil || hasil === inti) return;
+    var depan = asli.match(/^\s*/)[0], belakang = asli.match(/\s*$/)[0];
+    node.nodeValue = depan + hasil + belakang;
+  }
+  function lewati(node){
+    var el = node.parentElement;
+    if (!el) return true;
+    if (el.closest("script, style, .msg.me")) return true; // pesan pengunjung tidak diterjemahkan
+    return false;
+  }
+  function terjemahkanPohon(akar, keEn){
+    if (akar.nodeType === 3) { if (!lewati(akar)) terjemahkanTeksNode(akar, keEn); return; }
+    if (akar.nodeType !== 1) return;
+    var walker = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){ if (!lewati(n)) terjemahkanTeksNode(n, keEn); });
+    var petaAttr = keEn ? ATRIBUT : ATRIBUT_EN;
+    var elemen = [akar].concat(Array.prototype.slice.call(
+      akar.querySelectorAll("[aria-label], [alt], [placeholder], [title]")));
+    elemen.forEach(function(el){
+      ["aria-label", "alt", "placeholder", "title"].forEach(function(attr){
+        var nilai = el.getAttribute && el.getAttribute(attr);
+        if (nilai && petaAttr[nilai]) el.setAttribute(attr, petaAttr[nilai]);
+      });
+    });
+  }
+  function terapkan(keEn){
+    sedangMenerjemahkan = true;
+    terjemahkanPohon(document.body, keEn);
+    sedangMenerjemahkan = false;
+  }
+
+  // teks baru yang muncul saat mode EN (sapaan bot, label harga, toast)
+  // ikut diterjemahkan otomatis
+  if ("MutationObserver" in window) {
+    new MutationObserver(function(mutations){
+      if (sedangMenerjemahkan || document.documentElement.lang !== "en") return;
+      sedangMenerjemahkan = true;
+      mutations.forEach(function(m){
+        if (m.type === "characterData") {
+          if (!lewati(m.target)) terjemahkanTeksNode(m.target, true);
+        } else {
+          m.addedNodes.forEach(function(n){ terjemahkanPohon(n, true); });
+        }
+      });
+      sedangMenerjemahkan = false;
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var descId = metaDesc ? metaDesc.getAttribute("content") : "";
+  var descEn = "Profile of Rudi (@rudiarreal) from Bulukumba, South Sulawesi — crypto game history, quests, and crypto accounts.";
+  var tombolBahasa = document.querySelectorAll(".lang-toggle button[data-lang]");
+  function setBahasa(lang){
+    if (document.documentElement.lang === lang) return;
+    document.documentElement.lang = lang;
+    tombolBahasa.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.title = lang === "en" ? "Rudi — Profile" : "Rudi — Profil";
+    if (metaDesc) metaDesc.setAttribute("content", lang === "en" ? descEn : descId);
+    terapkan(lang === "en");
+    window.dispatchEvent(new CustomEvent("bahasaBerubah", { detail: { lang: lang } }));
+  }
+  tombolBahasa.forEach(function(b){
+    b.addEventListener("click", function(){ setBahasa(b.getAttribute("data-lang")); });
+  });
 })();
 </script>
 </body>
