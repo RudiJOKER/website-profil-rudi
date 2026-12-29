@@ -81,16 +81,18 @@
   .hero::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:1px;
     background:linear-gradient(90deg,transparent,var(--green),var(--cyan),var(--violet),transparent);opacity:.75}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:center}
+  /* dekorasi foto profil: lingkaran gradasi neon + cincin putus-putus */
   .profil-foto{margin:0;position:relative;width:min(320px,100%);justify-self:end}
-  .profil-foto::before{content:"";position:absolute;inset:-26px;border-radius:50%;
-    border:1px dashed var(--line-strong);opacity:.7;animation:putarPelan 40s linear infinite}
-  @keyframes putarPelan{to{transform:rotate(360deg)}}
-  .foto-bulat{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:50%;
-    border:2px solid var(--green);box-shadow:0 0 0 10px rgba(0,230,140,.07),0 0 55px rgba(0,213,255,.35);background:var(--card)}
+  .profil-foto::before{content:"";position:absolute;inset:-24px;pointer-events:none;
+    border:1.5px dashed rgba(0,213,255,.45);border-radius:50%}
+  .foto-bulat{position:relative;aspect-ratio:1/1;padding:3px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--cyan) 55%,var(--violet));
+    box-shadow:0 0 34px rgba(0,230,140,.30),0 0 70px rgba(0,213,255,.18),var(--shadow)}
+  .foto-dalam{position:relative;height:100%;overflow:hidden;background:var(--card);border-radius:50%}
   .profil-foto img{display:block;width:100%;height:100%;object-fit:cover;
     object-position:20% 35%;transform:scale(1.45);transform-origin:24% 40%}
-  .profil-foto figcaption{position:absolute;z-index:2;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;
-    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+  .profil-foto figcaption{position:absolute;z-index:4;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;
+    display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;
     background:var(--card-2);color:var(--ink);border:1px solid var(--line-strong);
     border-radius:999px;padding:7px 16px;box-shadow:var(--shadow)}
   .hello{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;
@@ -451,8 +453,10 @@
     </div>
     <figure class="profil-foto">
       <div class="foto-bulat">
-        <img src="assets/galeri-1.jpg" width="1088" height="1088" fetchpriority="high" decoding="async"
-          alt="Foto profil Rudi memakai helm dan penutup wajah hitam di lahan tanah merah di bawah langit cerah" />
+        <div class="foto-dalam">
+          <img src="assets/galeri-1.jpg" width="1088" height="1088" fetchpriority="high" decoding="async"
+            alt="Foto profil Rudi memakai helm dan penutup wajah hitam di lahan tanah merah di bawah langit cerah" />
+        </div>
       </div>
       <figcaption><span class="dot" aria-hidden="true"></span>Rudi · Bulukumba</figcaption>
     </figure>
@@ -480,7 +484,6 @@
 
   <section id="snapshot">
     <div class="sec-head"><h2>Snapshot otomatis</h2><span class="live-badge"><i aria-hidden="true"></i><span id="snapshotBadge">OTOMATIS</span></span></div>
-    <p class="sec-note">The Crypt dan DarkHorse Genesis, <strong>diperbarui otomatis tiap hari</strong> mengikuti tanggal WITA — streak bertambah sendiri setiap hari berganti, tanpa perlu edit manual.</p>
     <div class="stats">
       <div class="stat"><b>15<em>.</em></b><span>Level The Crypt (Wraithborn)</span></div>
       <div class="stat"><b id="statCryptPoints">2.875</b><span id="statCryptPointsLabel">Poin The Crypt per 29 Desember 2026, streak 19 hari</span></div>
@@ -1954,10 +1957,6 @@
       "Mining horseshoes every epoch with daily check-ins. Claims happen right before the burn, so the rewards pile up first.",
     "Snapshot otomatis": "Automatic snapshot",
     "OTOMATIS": "AUTOMATIC",
-    "The Crypt dan DarkHorse Genesis,": "The Crypt and DarkHorse Genesis,",
-    "diperbarui otomatis tiap hari": "updated automatically every day",
-    "mengikuti tanggal WITA — streak bertambah sendiri setiap hari berganti, tanpa perlu edit manual.":
-      "by the WITA date — the streaks advance on their own as each day rolls over, no manual edits needed.",
     "Level The Crypt (Wraithborn)": "The Crypt level (Wraithborn)",
     "2.875": "2,875",
     "Poin The Crypt per 29 Desember 2026, streak 19 hari":
