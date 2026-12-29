@@ -1076,13 +1076,22 @@
       "baterai":["penyimpan energi listrik kimia yang bisa dipakai menyalakan alat","Rawat baterai HP: hindari panas berlebih dan jangan selalu menunggu sampai 0%."],
       "smartphone":["HP pintar yang bisa internetan, foto, main game, dan menjalankan aplikasi","Jaga keamanannya dengan kunci layar dan update berkala."],
       "kamera":["alat untuk menangkap gambar atau video","Hasil foto bagus kuncinya cahaya cukup dan tangan stabil."],
+      "crypto":["aset digital yang diamankan dengan kriptografi dan umumnya berjalan di blockchain, misalnya Bitcoin (BTC), Solana (SOL), dan Ethereum (ETH)","Harganya bisa naik-turun tajam, jadi pelajari dulu dan jangan pakai uang kebutuhan. Jaga seed phrase wallet-mu dan waspadai situs tiruan. 🪙"],
+      "kripto":["aset digital yang diamankan dengan kriptografi dan umumnya berjalan di blockchain, misalnya Bitcoin (BTC), Solana (SOL), dan Ethereum (ETH)","Harganya bisa naik-turun tajam, jadi pelajari dulu dan jangan pakai uang kebutuhan. Jaga seed phrase wallet-mu dan waspadai situs tiruan. 🪙"],
+      "coin":["aset crypto yang berjalan di blockchain-nya sendiri, contohnya BTC di jaringan Bitcoin dan ETH di jaringan Ethereum","Bedanya dengan token: token dibuat di atas blockchain lain lewat smart contract."],
+      "token":["aset crypto yang dibuat di atas blockchain lain lewat smart contract, contohnya USDT di jaringan Ethereum atau Solana","Sebelum membeli token, cek kontrak resmi, likuiditas, dan distribusi holder-nya — banyak token tiruan."],
+      "stablecoin":["crypto yang nilainya dirancang mengikuti aset stabil seperti dolar AS, contohnya USDT dan USDC","Tetap periksa jaringannya saat mengirim — salah jaringan bisa membuat dana sulit kembali."],
       "wallet":["dompet crypto tempat menyimpan akses ke aset digital; yang dijaga sebenarnya adalah kunci rahasianya","Jangan pernah bagikan seed phrase wallet ke siapa pun."],
       "airdrop":["pembagian token gratis dari proyek crypto, biasanya untuk pengguna awal atau peserta quest","Nilainya tidak pasti dan banyak tiruannya — selalu cek dari akun resmi proyek."],
       "quest":["tugas dari proyek crypto, misalnya follow, repost, atau mencoba testnet, dengan imbalan poin/token/undian","Utamakan quest gratis tanpa deposit dan tanpa tanda tangan yang tidak jelas."],
       "blockchain":["buku catatan digital yang tersebar di banyak komputer; transaksi yang tercatat sulit diubah","Bisa diverifikasi siapa pun lewat block explorer."],
       "bitcoin":["crypto pertama di dunia, uang digital terdesentralisasi dengan pasokan maksimum 21 juta","Singkatannya BTC."],
+      "btc":["crypto pertama di dunia: uang digital terdesentralisasi dengan pasokan maksimum 21 juta","Transaksinya dicatat di blockchain Bitcoin dan diamankan oleh para penambang (miner). Harga live-nya ada di bagian Harga BTC &amp; SOL live di halaman ini. ₿"],
       "solana":["blockchain yang dikenal cepat dengan biaya transaksi rendah, banyak dipakai token, NFT, dan memecoin","Coin aslinya SOL, wallet populernya Phantom."],
+      "sol":["coin asli blockchain Solana, jaringan yang dikenal cepat dengan biaya transaksi rendah dan banyak dipakai token, NFT, dan memecoin","Wallet populernya antara lain Phantom. Harga live-nya ada di bagian Harga BTC &amp; SOL live di halaman ini. Tetap hati-hati dengan situs mint dan airdrop tiruan."],
       "ethereum":["blockchain untuk smart contract, token, NFT, dan DeFi","Coin aslinya ETH; transaksi butuh biaya gas."],
+      "eth":["coin asli blockchain Ethereum, jaringan untuk smart contract, token, NFT, dan DeFi","Setiap transaksi di Ethereum butuh biaya gas yang dibayar pakai ETH."],
+      "usdt":["stablecoin Tether yang nilainya dirancang mengikuti dolar AS, jadi harganya relatif stabil dibanding coin lain","Periksa jaringannya saat mengirim — salah jaringan bisa membuat dana sulit kembali."],
       "nft":["token unik di blockchain yang mewakili kepemilikan aset digital","Harga NFT sangat fluktuatif; waspadai mint palsu."],
       "memecoin":["token crypto bertema meme/komunitas yang harganya sangat mudah naik-turun","Banyak yang berakhir rug pull, jadi anggap uangnya bisa hilang."],
       "rudi":["pemilik bot dan website profil ini, dari Bulukumba, Sulawesi Selatan, yang fokus di game crypto, quest, dan bounty","Akunnya @rudiarreal; daftar lengkapnya ada di bagian Akun crypto &amp; username."],
@@ -1095,9 +1104,10 @@
       }
       return null;
     }
+    var namaTampil = {"btc":"Bitcoin (BTC)","sol":"Solana (SOL)","eth":"Ethereum (ETH)","usdt":"Tether (USDT)","ai":"AI","nft":"NFT","html":"HTML","rudi":"Rudi"};
     function jawabKamus(kunci, awalan){
       topikTerakhir = kunci;
-      return (awalan || "") + "<b>" + judul(kunci) + "</b> adalah " + kamus[kunci][0] + ".\n" + kamus[kunci][1] + "\nMau contoh lain atau bahas sisi lainnya?";
+      return (awalan || "") + "<b>" + (namaTampil[kunci] || judul(kunci)) + "</b> adalah " + kamus[kunci][0] + ".\n" + kamus[kunci][1] + "\nMau contoh lain atau bahas sisi lainnya?";
     }
 
     // pertanyaan lanjutan: tetap nyambung dengan topik sebelumnya
@@ -1295,9 +1305,19 @@
       }
     }
 
+    // harga BTC/SOL: arahkan ke bagian harga live di halaman ini
+    if (/(harga|berapa|naik|turun)/.test(t) && /(bitcoin|\bbtc\b|solana|\bsol\b)/.test(t) && !/(apa itu|pengertian|jelaskan|maksud|arti)/.test(t)) {
+      return "Harga live-nya ada di bagian <b>Harga BTC &amp; SOL live</b> di halaman ini 📈 — langsung dari Binance, diperbarui otomatis tiap 10 detik, dan chart-nya bisa diganti 15 menit, 24 jam, 7 hari, atau 30 hari. Harga crypto bergerak terus, jadi cek langsung di sana ya.";
+    }
+
     // pengertian: apa itu X / jelaskan X / arti X
     var topikDefinisi = ambil(/(?:apa itu|apa yang dimaksud(?: dengan)?|pengertian|jelaskan(?: tentang)?|maksud dari|arti kata|artinya|ceritakan tentang|bahas)\s+(.+?)\s*$/);
     if (topikDefinisi) {
+      // ditanya dua sekaligus, misalnya "apa itu btc dan sol": jawab dua-duanya
+      if (/(bitcoin|\bbtc\b)/.test(topikDefinisi) && /(solana|\bsol\b)/.test(topikDefinisi)) {
+        topikTerakhir = "btc";
+        return "<b>Bitcoin (BTC)</b> adalah " + kamus["btc"][0] + ".\n\n<b>Solana (SOL)</b> adalah " + kamus["sol"][0] + ".\n\nHarga live keduanya ada di bagian <b>Harga BTC &amp; SOL live</b> di halaman ini 📈 Mau kubahas salah satunya lebih dalam?";
+      }
       var kDef = cariKamus(topikDefinisi);
       if (kDef) return jawabKamus(kDef);
       topikTerakhir = topikDefinisi;
