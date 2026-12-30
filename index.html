@@ -539,11 +539,11 @@
     <div class="sec-head"><h2>Snapshot otomatis</h2><span class="live-badge"><i aria-hidden="true"></i><span id="snapshotBadge">OTOMATIS</span></span></div>
     <div class="stats">
       <div class="stat"><b>15<em>.</em></b><span>Level The Crypt (Wraithborn)</span></div>
-      <div class="stat"><b id="statCryptPoints">2.875</b><span id="statCryptPointsLabel">Poin The Crypt per 29 Desember 2026, streak 19 hari</span></div>
+      <div class="stat"><b id="statCryptPoints">2.990</b><span id="statCryptPointsLabel">Poin The Crypt per 30 Desember 2026, streak 20 hari</span></div>
       <div class="stat"><b id="statDhStreak">60<em> hari</em></b><span>Streak check-in DarkHorse Genesis</span></div>
       <div class="stat"><b>18</b><span>Tiket Chapel tersimpan (1 Hunter + 17 Whitelist)</span></div>
     </div>
-    <p class="snapshot-status" id="snapshotStatus"><span class="dot" aria-hidden="true"></span><span id="snapshotStatusText">Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level &amp; poin dari catatan terakhir 29 Desember 2026.</span></p>
+    <p class="snapshot-status" id="snapshotStatus"><span class="dot" aria-hidden="true"></span><span id="snapshotStatusText">Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level &amp; poin dari catatan terakhir 30 Desember 2026.</span></p>
   </section>
 
 <section id="harga">
@@ -863,7 +863,7 @@
 (function(){
   // data akun
   var akun = [
-    {kat:"game", plat:"The Crypt", user:"RUDIARREAL", desc:"Level 15 · 2.875 poin · streak 19 hari.", url:"https://thecrypt.game"},
+    {kat:"game", plat:"The Crypt", user:"RUDIARREAL", desc:"Level 15 · 2.990 poin · streak 20 hari.", url:"https://thecrypt.game"},
     {kat:"game", plat:"DarkHorse Genesis", user:"@rudiarreal", desc:"Mining horseshoe, check-in streak 60 hari.", url:"https://genesis.dhorse.fun"},
     {kat:"crypto", plat:"X (Twitter)", user:"@rudiarreal", desc:"Tempat quest, giveaway, dan post bullish harian.", url:"https://x.com/rudiarreal"},
     {kat:"crypto", plat:"Telegram", user:"@Rudiarreal", desc:"Grup quest dan pengumuman airdrop.", url:"https://t.me/Rudiarreal"},
@@ -2054,8 +2054,8 @@
   "use strict";
   // Snapshot otomatis The Crypt & DarkHorse Genesis.
   // Kedua game tidak menyediakan API publik per pemain, jadi angka dasarnya
-  // dari catatan terakhir terverifikasi 29 Desember 2026 pagi (WITA):
-  // The Crypt level 15 (Wraithborn), 2.875 poin, streak 19 hari;
+  // poin dari catatan terakhir terverifikasi 30 Desember 2026 (WITA);
+  // The Crypt level 15 (Wraithborn), 2.990 poin, streak dasar 19 hari per 29 Desember 2026;
   // DarkHorse check-in 60 hari. Streak-nya bertambah sendiri +1 setiap
   // tanggal WITA berganti, dihitung langsung di browser saat halaman dibuka
   // (dan dicek ulang tiap menit, jadi ikut berganti tepat tengah malam WITA
@@ -2091,17 +2091,17 @@
     var badge = document.getElementById("snapshotBadge");
     if (badge) badge.textContent = en ? "AUTOMATIC" : "OTOMATIS";
     var poin = document.getElementById("statCryptPoints");
-    if (poin) poin.textContent = en ? "2,875" : "2.875";
+    if (poin) poin.textContent = en ? "2,990" : "2.990";
     var labelPoin = document.getElementById("statCryptPointsLabel");
     if (labelPoin) labelPoin.textContent = en
-      ? "The Crypt points as of December 29, 2026, " + cryptStreak + "-day streak"
-      : "Poin The Crypt per 29 Desember 2026, streak " + cryptStreak + " hari";
+      ? "The Crypt points as of December 30, 2026, " + cryptStreak + "-day streak"
+      : "Poin The Crypt per 30 Desember 2026, streak " + cryptStreak + " hari";
     var streakDh = document.getElementById("statDhStreak");
     if (streakDh) streakDh.innerHTML = dhStreak + "<em> " + (en ? "days" : "hari") + "</em>";
     var status = document.getElementById("snapshotStatusText");
     if (status) status.textContent = en
-      ? "Automatic every day (WITA) — streaks counted through today, " + tanggalHariIni + ". Level & points from the last verified record, December 29, 2026."
-      : "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini, " + tanggalHariIni + ". Level & poin dari catatan terakhir 29 Desember 2026.";
+      ? "Automatic every day (WITA) — streaks counted through today, " + tanggalHariIni + ". Level & points from the last verified record, December 30, 2026."
+      : "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini, " + tanggalHariIni + ". Level & poin dari catatan terakhir 30 Desember 2026.";
     var tag = document.getElementById("tagCrypt");
     if (tag) tag.textContent = "Level 15";
     // kartu akun The Crypt & DarkHorse ikut otomatis juga
@@ -2111,8 +2111,8 @@
       if (!plat || !desc) return;
       if (plat.textContent === "The Crypt") {
         desc.textContent = en
-          ? "Level 15 · 2,875 points · " + cryptStreak + "-day streak."
-          : "Level 15 · 2.875 poin · streak " + cryptStreak + " hari.";
+          ? "Level 15 · 2,990 points · " + cryptStreak + "-day streak."
+          : "Level 15 · 2.990 poin · streak " + cryptStreak + " hari.";
       } else if (plat.textContent === "DarkHorse Genesis") {
         desc.textContent = en
           ? "Horseshoe mining, " + dhStreak + "-day check-in streak."
@@ -2159,15 +2159,15 @@
     "Snapshot otomatis": "Automatic snapshot",
     "OTOMATIS": "AUTOMATIC",
     "Level The Crypt (Wraithborn)": "The Crypt level (Wraithborn)",
-    "2.875": "2,875",
-    "Poin The Crypt per 29 Desember 2026, streak 19 hari":
-      "The Crypt points as of December 29, 2026, 19-day streak",
+    "2.990": "2,990",
+    "Poin The Crypt per 30 Desember 2026, streak 20 hari":
+      "The Crypt points as of December 30, 2026, 20-day streak",
     "hari": "days",
     "Streak check-in DarkHorse Genesis": "DarkHorse Genesis check-in streak",
     "Tiket Chapel tersimpan (1 Hunter + 17 Whitelist)":
       "Chapel tickets held (1 Hunter + 17 Whitelist)",
-    "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level & poin dari catatan terakhir 29 Desember 2026.":
-      "Automatic every day (WITA) — streaks counted through today. Level & points from the last verified record, December 29, 2026.",
+    "Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level & poin dari catatan terakhir 30 Desember 2026.":
+      "Automatic every day (WITA) — streaks counted through today. Level & points from the last verified record, December 30, 2026.",
     "Harga BTC & SOL live": "Live BTC & SOL prices",
     "15 Menit": "15 Minutes",
     "24 Jam": "24 Hours",
@@ -2197,10 +2197,9 @@
     "Swap jual beli": "Buy & sell swap",
     "Tukar token Solana langsung dari halaman ini.": "Swap Solana tokens right from this page.",
     "Memuat swap…": "Loading swap…",
-    "Swap siap — hubungkan wallet untuk mulai.": "Swap ready — connect your wallet to start.",
+    "Swap token Solana langsung dari sini.": "Swap Solana tokens right from here.",
     "Swap belum termuat — periksa koneksi, lalu muat ulang halaman ini.": "Swap didn't load — check your connection, then reload this page.",
-    "Swap token Solana langsung dari sini.":
-      "Swap Solana tokens right from here.",
+    
     "Akun crypto & username": "Crypto accounts & usernames",
     "Akun yang kupakai untuk game crypto, quest, dan komunitasnya.":
       "The accounts I use for crypto games, quests, and their communities.",
@@ -2209,7 +2208,7 @@
     "Semua": "All",
     "Game crypto": "Crypto games",
     "Quest & komunitas": "Quests & community",
-    "Level 15 · 2.875 poin · streak 19 hari.": "Level 15 · 2,875 points · 19-day streak.",
+    "Level 15 · 2.990 poin · streak 20 hari.": "Level 15 · 2,990 points · 20-day streak.",
     "Mining horseshoe, check-in streak 60 hari.": "Horseshoe mining, 60-day check-in streak.",
     "Tempat quest, giveaway, dan post bullish harian.": "Where the quests, giveaways, and daily bullish posts happen.",
     "Grup quest dan pengumuman airdrop.": "Quest groups and airdrop announcements.",
@@ -2382,7 +2381,7 @@
           integratedTargetId: "jupiter-plugin",
           containerStyles: { width: "100%", height: "600px" }
         });
-        if (status) status.textContent = "Swap siap — hubungkan wallet untuk mulai.";
+        if (status) status.textContent = "Swap token Solana langsung dari sini.";
         return;
       } catch (e) { /* lanjut ke percobaan berikutnya */ }
     }
