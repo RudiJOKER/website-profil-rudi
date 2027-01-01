@@ -2668,7 +2668,7 @@
 })();
 </script>
 <style>
-.did1-auto-mint-btn{position:fixed;top:12px;left:14px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;gap:6px;background:rgba(0,0,0,.82);color:#00ff88;border:1px solid #00ff88;border-radius:999px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;overflow:hidden;box-shadow:0 0 14px rgba(0,255,136,.45),0 8px 24px rgba(0,0,0,.3);animation:did1MintPulse 1.8s ease-in-out infinite}
+.did1-auto-mint-btn{position:fixed;top:12px;left:14px;z-index:9999;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;gap:1px;text-align:center;background:rgba(0,0,0,.82);color:#00ff88;border:1px solid #00ff88;border-radius:999px;padding:4px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;line-height:1.05;text-decoration:none;white-space:nowrap;overflow:hidden;box-shadow:0 0 14px rgba(0,255,136,.45),0 8px 24px rgba(0,0,0,.3);animation:did1MintPulse 1.8s ease-in-out infinite} .did1-auto-label{display:block;color:#ff3b30;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.05;text-align:center} .did1-mint-label{display:inline-flex;align-items:center;gap:6px;color:#00ff88;line-height:1.05}
 .did1-auto-mint-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,255,136,.22),transparent);transform:translateY(-100%);animation:did1MintScan 2.6s linear infinite;pointer-events:none}
 .did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:did1MintBlink 1s steps(1) infinite}
 @keyframes did1MintPulse{0%,100%{box-shadow:0 0 8px rgba(0,255,136,.35),0 8px 24px rgba(0,0,0,.3)}50%{box-shadow:0 0 20px rgba(0,255,136,.8),0 8px 24px rgba(0,0,0,.3)}}
@@ -2676,6 +2676,6 @@
 @keyframes did1MintScan{to{transform:translateY(100%)}}
 @media (prefers-reduced-motion: reduce){.did1-auto-mint-btn,.did1-auto-mint-btn::before,.did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:none}}
 </style>
-<a class="did1-auto-mint-btn" href="/auto-mint/" aria-label="Download DiD1 Auto Mint"><span class="did1-dot">●</span> Mint<span class="did1-cursor">_</span></a>
+<a class="did1-auto-mint-btn" href="/auto-mint/" aria-label="Download DiD1 Auto Mint"><span class="did1-auto-label">AUTO</span><span class="did1-mint-label"><span class="did1-dot">●</span> Mint<span class="did1-cursor">_</span></span></a>
 </body>
 </html>
