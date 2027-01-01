@@ -2667,7 +2667,15 @@
   });
 })();
 </script>
-<!-- DiD1 Auto Mint button -->
-<a href="/auto-mint/" aria-label="Download DiD1 Auto Mint" style="position:fixed;left:16px;bottom:88px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#f5f5f5;color:#0a0a0a;border:1px solid #333;border-radius:999px;padding:12px 18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">● Auto Mint</a>
+<style>
+.did1-auto-mint-btn{position:fixed;top:12px;left:14px;z-index:9999;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.82);color:#00ff88;border:1px solid #00ff88;border-radius:999px;padding:9px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;overflow:hidden;box-shadow:0 0 14px rgba(0,255,136,.45),0 8px 24px rgba(0,0,0,.3);animation:did1MintPulse 1.8s ease-in-out infinite}
+.did1-auto-mint-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,255,136,.22),transparent);transform:translateY(-100%);animation:did1MintScan 2.6s linear infinite;pointer-events:none}
+.did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:did1MintBlink 1s steps(1) infinite}
+@keyframes did1MintPulse{0%,100%{box-shadow:0 0 8px rgba(0,255,136,.35),0 8px 24px rgba(0,0,0,.3)}50%{box-shadow:0 0 20px rgba(0,255,136,.8),0 8px 24px rgba(0,0,0,.3)}}
+@keyframes did1MintBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+@keyframes did1MintScan{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion: reduce){.did1-auto-mint-btn,.did1-auto-mint-btn::before,.did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:none}}
+</style>
+<a class="did1-auto-mint-btn" href="/auto-mint/" aria-label="Download DiD1 Auto Mint"><span class="did1-dot">●</span> Auto Mint<span class="did1-cursor">_</span></a>
 </body>
 </html>
