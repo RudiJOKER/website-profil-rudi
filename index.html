@@ -278,6 +278,19 @@
   }
 
 /* ---------- harga BTC & SOL ---------- */
+  .tools-note{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;max-width:100%;
+    padding:11px 18px;border:1px solid var(--line-strong);border-radius:999px;
+    background:var(--card);box-shadow:var(--shadow);font-size:15px;font-weight:700;color:var(--ink)}
+  html[data-theme="hacker"] .tools-note{border-radius:4px}
+  .minting-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+    background:var(--card);box-shadow:var(--shadow);padding:clamp(24px,4vw,34px)}
+  .minting-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet))}
+  .minting-label{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
+  .minting-card p:not(.minting-label):not(.minting-tagline){color:var(--muted);line-height:1.75;max-width:46em;margin:0 0 16px}
+  .minting-tagline{font-size:clamp(20px,3.2vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:22px 0 0}
+  html[data-theme="hacker"] .minting-card{border-radius:6px}
   .harga-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .harga-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
     background:var(--card);box-shadow:var(--shadow);padding:26px 24px 20px}
@@ -447,7 +460,33 @@
   .msg .support-links a{background:var(--grad);color:var(--on-grad);border-color:transparent}
   .msg .msg-copy{margin-top:10px}
 
-  /* ---------- tombol bahasa + mode normal / hack ---------- */
+  /* ---------- badge AUTO Mint (kiri atas) + tombol bahasa / mode ---------- */
+  .auto-mint-badge{position:fixed;top:15px;left:14px;z-index:62;display:inline-flex;flex-direction:column;
+    align-items:center;justify-content:center;min-width:84px;min-height:42px;padding:5px 12px 8px;
+    border-radius:999px;border:1.5px solid #00e68c;background:#010805;color:#00ff8c;
+    font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;
+    line-height:1.1;box-shadow:0 0 18px rgba(0,230,140,.55),0 0 36px rgba(0,230,140,.28);transition:transform .18s;
+    animation:autoMintGlow 2.2s ease-in-out infinite}
+  .auto-mint-badge::after{content:"";position:absolute;left:18px;right:18px;bottom:4px;height:2px;
+    border-radius:999px;background:linear-gradient(90deg,transparent,#00ff8c,transparent);
+    background-size:200% 100%;animation:autoMintLine 1.8s ease-in-out infinite}
+  .auto-mint-badge:hover{transform:translateY(-1px)}
+  .auto-mint-badge .auto{font-size:11px;font-weight:700;letter-spacing:.14em;color:#ff4142}
+  .auto-mint-badge .mint{display:flex;align-items:center;gap:6px;width:100%;
+    font-size:15px;font-weight:700;letter-spacing:.02em}
+  .auto-mint-badge .mint-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#00ff8c;
+    box-shadow:0 0 8px rgba(0,255,140,.9);animation:autoMintDot 1.4s ease-in-out infinite}
+  .auto-mint-badge .mint-cursor{margin-left:auto;font-style:normal;animation:kedip 1s steps(1) infinite}
+  @keyframes autoMintGlow{
+    0%,100%{box-shadow:0 0 14px rgba(0,230,140,.45),0 0 30px rgba(0,230,140,.22)}
+    50%{box-shadow:0 0 22px rgba(0,230,140,.7),0 0 44px rgba(0,230,140,.36)}}
+  @keyframes autoMintDot{
+    0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 8px rgba(0,255,140,.9)}
+    50%{opacity:.35;transform:scale(.72);box-shadow:0 0 3px rgba(0,255,140,.45)}}
+  @keyframes autoMintLine{
+    0%{background-position:120% 0;opacity:.45}
+    50%{opacity:1}
+    100%{background-position:-120% 0;opacity:.45}}
   .top-controls{position:fixed;top:16px;right:20px;z-index:62;display:flex;align-items:center;gap:10px}
   .lang-toggle{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px;
     border-radius:999px;border:1px solid var(--line-strong);background:var(--card);box-shadow:var(--shadow)}
@@ -505,6 +544,8 @@
   html[data-theme="hacker"] .msg.bot{border-radius:6px;border-bottom-left-radius:2px}
   html[data-theme="hacker"] .msg.me{border-radius:6px;border-bottom-right-radius:2px}
   @media (max-width:560px){
+    .auto-mint-badge{top:12px;left:14px;min-width:76px;min-height:40px;padding:5px 11px 8px}
+    .auto-mint-badge .mint{font-size:14px}
     .top-controls{top:12px;right:14px;gap:8px}
     .theme-toggle{padding:8px 14px;font-size:13px}
     .lang-toggle button{padding:7px 12px}
@@ -533,6 +574,8 @@
 <canvas class="matrix-rain" id="matrixRain" aria-hidden="true"></canvas>
 <div class="bubble-field" id="bubbleField" aria-hidden="true"></div>
 <canvas class="firework-canvas" id="fireworkCanvas" aria-hidden="true"></canvas>
+
+<a class="auto-mint-badge" href="#nft-minting" aria-label="AUTO Mint — ke bagian NFT minting"><span class="auto">AUTO</span><span class="mint"><i class="mint-dot" aria-hidden="true"></i>Mint<i class="mint-cursor" aria-hidden="true">_</i></span></a>
 
 <div class="top-controls">
   <div class="lang-toggle" role="group" aria-label="Pilih bahasa">
@@ -600,6 +643,9 @@
       <div class="row"><span class="no">03</span>
         <div><h3>DarkHorse Genesis</h3><p>Mining horseshoe tiap epoch dan check-in harian. Claim dilakukan menjelang burn, supaya hasilnya terkumpul dulu.</p></div>
         <span class="tag">Mining</span></div>
+      <div class="row"><span class="no">04</span>
+        <div><h3>NFT hunting</h3><p>Mengejar WL (daftar putih) untuk mendapatkan kesempatan minting NFT, freemint maupun berbayar.</p></div>
+        <span class="tag">NFT</span></div>
     </div>
   </section>
 
@@ -612,6 +658,17 @@
       <div class="stat"><b>6</b><span>Tiket Chapel tersimpan (1 Hunter + 5 Whitelist)</span></div>
     </div>
     <p class="snapshot-status" id="snapshotStatus"><span class="dot" aria-hidden="true"></span><span id="snapshotStatusText">Otomatis tiap hari (WITA) — streak terhitung sampai hari ini. Level &amp; poin dari catatan terakhir 1 Januari 2027.</span></p>
+  </section>
+
+  <section id="nft-minting">
+    <p class="tools-note">Tools 🛠️ yang kupake: minting, chart, swap</p>
+    <div class="sec-head"><h2>NFT minting</h2><span class="tag">FCFS</span></div>
+    <div class="minting-card">
+      <p class="minting-label">Penjelasan</p>
+      <p>Dalam NFT minting, pengguna FCFS sering kali harus bersaing dengan bot dan kecepatan pengguna lain. Tidak jarang terlambat, kehabisan kuota, atau kehilangan kesempatan mint.</p>
+      <p>Berangkat dari pengalaman tersebut, saya membangun tools ini untuk mengoptimalkan proses minting agar lebih cepat, efisien, dan siap menghadapi persaingan.</p>
+      <p class="minting-tagline">Built to compete. Designed to mint.</p>
+    </div>
   </section>
 
 <section id="harga">
@@ -2226,6 +2283,15 @@
       "Fishing for souls as RUDIARREAL. Daily missions, chests, and Chapel raffle tickets chased every day to keep the streak alive.",
     "Mining horseshoe tiap epoch dan check-in harian. Claim dilakukan menjelang burn, supaya hasilnya terkumpul dulu.":
       "Mining horseshoes every epoch with daily check-ins. Claims happen right before the burn, so the rewards pile up first.",
+    "Mengejar WL (daftar putih) untuk mendapatkan kesempatan minting NFT, freemint maupun berbayar.":
+      "Chasing WL (whitelist) spots for a chance to mint NFTs, free mints and paid ones alike.",
+    "Tools 🛠️ yang kupake: minting, chart, swap":
+      "Tools 🛠️ I use: minting, chart, swap",
+    "Penjelasan": "Explanation",
+    "Dalam NFT minting, pengguna FCFS sering kali harus bersaing dengan bot dan kecepatan pengguna lain. Tidak jarang terlambat, kehabisan kuota, atau kehilangan kesempatan mint.":
+      "In NFT minting, FCFS users often have to compete with bots and the speed of other users. It's not uncommon to be too late, run out of quota, or miss the chance to mint.",
+    "Berangkat dari pengalaman tersebut, saya membangun tools ini untuk mengoptimalkan proses minting agar lebih cepat, efisien, dan siap menghadapi persaingan.":
+      "Building on that experience, I built this tool to optimize the minting process so it's faster, more efficient, and ready to face the competition.",
     "Snapshot otomatis": "Automatic snapshot",
     "OTOMATIS": "AUTOMATIC",
     "Level The Crypt (Wraithborn)": "The Crypt level (Wraithborn)",
@@ -2667,15 +2733,5 @@
   });
 })();
 </script>
-<style>
-.did1-auto-mint-btn{position:fixed;top:12px;left:14px;z-index:9999;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;gap:1px;text-align:center;background:rgba(0,0,0,.82);color:#00ff88;border:1px solid #00ff88;border-radius:999px;padding:4px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;line-height:1.05;text-decoration:none;white-space:nowrap;overflow:hidden;box-shadow:0 0 14px rgba(0,255,136,.45),0 8px 24px rgba(0,0,0,.3);animation:did1MintPulse 1.8s ease-in-out infinite} .did1-auto-label{display:block;color:#ff3b30;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.05;text-align:center} .did1-mint-label{display:inline-flex;align-items:center;gap:6px;color:#00ff88;line-height:1.05}
-.did1-auto-mint-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,255,136,.22),transparent);transform:translateY(-100%);animation:did1MintScan 2.6s linear infinite;pointer-events:none}
-.did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:did1MintBlink 1s steps(1) infinite}
-@keyframes did1MintPulse{0%,100%{box-shadow:0 0 8px rgba(0,255,136,.35),0 8px 24px rgba(0,0,0,.3)}50%{box-shadow:0 0 20px rgba(0,255,136,.8),0 8px 24px rgba(0,0,0,.3)}}
-@keyframes did1MintBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
-@keyframes did1MintScan{to{transform:translateY(100%)}}
-@media (prefers-reduced-motion: reduce){.did1-auto-mint-btn,.did1-auto-mint-btn::before,.did1-auto-mint-btn .did1-dot,.did1-auto-mint-btn .did1-cursor{animation:none}}
-</style>
-<a class="did1-auto-mint-btn" href="/auto-mint/" aria-label="Download DiD1 Auto Mint"><span class="did1-auto-label">AUTO</span><span class="did1-mint-label"><span class="did1-dot">●</span> Mint<span class="did1-cursor">_</span></span></a>
 </body>
 </html>
