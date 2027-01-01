@@ -461,8 +461,8 @@
   .msg .msg-copy{margin-top:10px}
 
   /* ---------- badge AUTO Mint (kiri atas) + tombol bahasa / mode ---------- */
-  .auto-mint-badge{position:fixed;top:15px;left:14px;z-index:62;display:inline-flex;flex-direction:column;
-    align-items:center;justify-content:center;min-width:84px;min-height:42px;padding:5px 12px 8px;
+  .auto-mint-badge{position:fixed;top:16px;left:14px;z-index:62;display:inline-flex;flex-direction:column;
+    align-items:center;justify-content:center;box-sizing:border-box;min-width:80px;height:44px;min-height:44px;padding:3px 12px 6px;
     border-radius:999px;border:1.5px solid #00e68c;background:#010805;color:#00ff8c;
     font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;
     line-height:1.1;box-shadow:0 0 18px rgba(0,230,140,.55),0 0 36px rgba(0,230,140,.28);transition:transform .18s;
@@ -544,7 +544,7 @@
   html[data-theme="hacker"] .msg.bot{border-radius:6px;border-bottom-left-radius:2px}
   html[data-theme="hacker"] .msg.me{border-radius:6px;border-bottom-right-radius:2px}
   @media (max-width:560px){
-    .auto-mint-badge{top:12px;left:14px;min-width:76px;min-height:40px;padding:5px 11px 8px}
+    .auto-mint-badge{top:12px;left:14px;min-width:76px;height:44px;min-height:44px;padding:3px 11px 6px}
     .auto-mint-badge .mint{font-size:14px}
     .top-controls{top:12px;right:14px;gap:8px}
     .theme-toggle{padding:8px 14px;font-size:13px}
@@ -567,6 +567,330 @@
     .chat-fab{right:14px}
     .chat-panel{right:12px;left:12px;width:auto}
   }
+
+  .did1-promo-mint-guide-row {
+    display: flex; justify-content: flex-start;
+    margin: -6px 2px 12px;
+  }
+  .did1-promo-mint-guide {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 34px; padding: 7px 12px;
+    border: 1px solid rgba(43, 255, 136, .55);
+    border-radius: 999px;
+    background: linear-gradient(160deg, rgba(190, 255, 235, .14), rgba(2, 20, 13, .78) 62%);
+    color: #dcf7e9;
+    font-size: 12.5px; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 14px rgba(43, 255, 136, .16), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  .did1-promo-mint-guide:active { background: rgba(0, 80, 45, .82); }
+  .did1-promo-mint-guide .did1-promo-guide-arrow {
+    color: #2bff88; font-size: 16px; line-height: 1;
+    text-shadow: 0 0 9px rgba(43, 255, 136, .8);
+    animation: did1PromoGuideBob 1.4s ease-in-out infinite;
+  }
+  .did1-promo-mint-guide .did1-promo-guide-auto {
+    color: #ff2d2d; letter-spacing: .08em;
+    text-shadow: 0 0 8px rgba(255, 45, 45, .65);
+  }
+  .did1-promo-mint-guide .did1-promo-guide-mint {
+    color: #2bff88; font-family: ui-monospace, Consolas, monospace;
+    text-shadow: 0 0 8px rgba(43, 255, 136, .65);
+  }
+  @keyframes did1PromoGuideBob {
+    0%, 100% { transform: translateY(1px); }
+    50% { transform: translateY(-3px); }
+  }
+  .auto-mint-badge.did1-promo-guide-pulse {
+    animation: did1PromoGuidePulse .8s ease-in-out 2;
+  }
+  @keyframes did1PromoGuidePulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 14px rgba(0, 230, 118, .45), inset 0 0 12px rgba(0, 230, 118, .12);
+    }
+    50% {
+      transform: scale(1.07);
+      box-shadow:
+        0 0 0 5px rgba(43, 255, 136, .18),
+        0 0 28px rgba(43, 255, 136, .9),
+        inset 0 0 14px rgba(0, 230, 118, .22);
+    }
+  }
+
+  /* ===== banner promosi: satu tumpukan kartu HP berlapis kaca =====
+     Kartu-kartu saling menimpa di tengah seperti tumpukan kartu sungguhan.
+     Yang digeser adalah tumpukannya: kartu teratas mengikuti jari ke kiri
+     atau kanan, kartu di belakangnya naik/maju mengisi posisi, dan kartu
+     yang dilepas cukup jauh pindah ke belakang tumpukan. Bukan deretan
+     slide terpisah, tanpa snap satu-satu, tanpa geser otomatis. */
+  .did1-promo-carousel {
+    position: relative; margin: 0 -16px;
+    --slide-w: min(82vw, 336px);
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .did1-promo-stack {
+    position: relative;
+    /* tinggi diatur JS mengikuti kartu tertinggi + ruang kartu belakang */
+    height: 660px;
+    /* ruang 3D: kartu teratas berputar halus saat digeser */
+    perspective: 1200px;
+    perspective-origin: 50% 42%;
+    /* jari horizontal menggeser kartu teratas, vertikal tetap scroll halaman */
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+  }
+  .did1-promo-stack.did1-promo-grabbing { cursor: grabbing; }
+  .did1-promo-stack:focus-visible { outline: 2px solid rgba(43,255,136,.7); outline-offset: -2px; border-radius: 24px; }
+  .did1-promo-sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  .did1-promo-slide {
+    /* semua kartu bertumpuk di titik yang sama di tengah;
+       geser/miring/skala per kedalaman diatur JS (transform) */
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    width: var(--slide-w);
+    margin-inline: auto;
+    padding: 16px 12px 18px;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    pointer-events: none;
+    /* transisi untuk kartu yang naik/maju, kembali rapi, atau
+       menyelip ke belakang tumpukan; dimatikan saat jari menggeser */
+    transition: transform .42s cubic-bezier(.2, 1.12, .3, 1), opacity .34s ease;
+    --text-o: 1;
+    --px: 0px;
+  }
+  .did1-promo-stack.did1-promo-no-trans .did1-promo-slide { transition: none; }
+  /* tanpa panel besar: teks banner langsung di latar halaman.
+     Efek kaca hanya pada badan HP itu sendiri, tidak ada lapisan
+     kaca menjorok di sampingnya. Teks hanya tampil di kartu
+     teratas (dan muncul saat kartu berikutnya maju), supaya teks kartu
+     belakang tidak menembus berantakan; HP belakang tetap mengintip. */
+  .did1-promo-slide { text-align: center; }
+  .did1-promo-slide .did1-promo-kicker, .did1-promo-slide h2, .did1-promo-slide p, .did1-promo-slide .did1-promo-num, .did1-promo-slide .did1-promo-chip {
+    opacity: var(--text-o, 1);
+    transition: opacity .32s ease;
+  }
+  .did1-promo-stack.did1-promo-no-trans .did1-promo-slide .did1-promo-kicker, .did1-promo-stack.did1-promo-no-trans .did1-promo-slide h2,
+  .did1-promo-stack.did1-promo-no-trans .did1-promo-slide p, .did1-promo-stack.did1-promo-no-trans .did1-promo-slide .did1-promo-num,
+  .did1-promo-stack.did1-promo-no-trans .did1-promo-slide .did1-promo-chip { transition: none; }
+  .did1-promo-slide .did1-promo-kicker, .did1-promo-slide h2, .did1-promo-slide p { position: relative; z-index: 1; }
+  .did1-promo-slide h2, .did1-promo-slide p { margin-inline: auto; }
+  .did1-promo-slide .did1-promo-num {
+    position: absolute; z-index: 2; top: 16px; right: 18px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px; color: rgba(170, 255, 215, .72); letter-spacing: .12em;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
+  }
+  .did1-promo-slide .did1-promo-kicker {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px; letter-spacing: .22em; color: #4deeda; font-weight: 700;
+    text-shadow: 0 1px 8px rgba(0,0,0,.6);
+  }
+  .did1-promo-slide h2 {
+    margin: 8px 0 8px; font-size: clamp(23px, 6.4vw, 29px);
+    line-height: 1.18; font-weight: 800; max-width: 12em;
+    text-shadow: 0 2px 14px rgba(0,0,0,.55);
+  }
+  .did1-promo-slide h2 .did1-promo-auto-red { color: #ff2d2d; text-shadow: 0 0 12px rgba(255,45,45,.65); letter-spacing: .06em; }
+  .did1-promo-slide h2 .did1-promo-mint-green {
+    color: #2bff88; font-family: ui-monospace, Consolas, monospace;
+    text-shadow: 0 0 12px rgba(43,255,136,.6);
+  }
+  .did1-promo-slide p {
+    margin: 0; color: #dcf7e9; font-size: 14.5px; line-height: 1.55; max-width: 30em;
+    min-height: 3.1em;
+    text-shadow: 0 1px 10px rgba(0,0,0,.6);
+  }
+
+  /* ===== HP kaca 3D melayang =====
+     Seluruh badan/bingkai HP adalah kaca transparan (frosted glass)
+     menyatu dengan HP-nya. Ketebalan kaca terlihat sebagai tepi
+     ekstrusi rapat di sisi kanan-bawah siluet HP (bayangan berlapis
+     1px), bukan lapisan kaca terpisah di samping HP. */
+  .did1-promo-phone-wrap {
+    position: relative;
+    display: flex; justify-content: center;
+    margin-top: 28px;
+    perspective: 900px;
+    perspective-origin: 50% 40%;
+    /* paralaks halus mengikuti posisi slide saat digeser */
+    transform: translateX(var(--px, 0px));
+  }
+  /* animasi melayang hanya untuk kartu teratas: hemat GPU, geseran mulus */
+  .did1-promo-slide:not(.did1-promo-front) .did1-promo-phone { animation-play-state: paused; }
+  .did1-promo-phone {
+    position: relative; z-index: 1;
+    width: 196px;
+    transform-style: preserve-3d;
+    background:
+      linear-gradient(150deg, rgba(255,255,255,.42) 0%, rgba(190,255,232,.20) 32%, rgba(16,64,50,.42) 68%, rgba(255,255,255,.16) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    backdrop-filter: blur(14px) saturate(165%);
+    border: 1px solid rgba(235,255,248,.9);
+    border-radius: 30px;
+    padding: 9px;
+    box-shadow:
+      /* tepi ketebalan kaca: ekstrusi rapat menyatu dengan badan HP */
+      1px 1px 0 rgba(210,255,240,.55),
+      2px 2px 0 rgba(180,245,225,.48),
+      3px 3px 0 rgba(150,230,210,.42),
+      4px 4px 0 rgba(120,215,195,.36),
+      5px 5px 0 rgba(95,195,180,.30),
+      6px 6px 0 rgba(70,170,160,.26),
+      7px 7px 0 rgba(50,145,140,.22),
+      8px 8px 0 rgba(35,120,120,.20),
+      /* kedalaman & pantulan permukaan kaca */
+      16px 26px 44px rgba(0,0,0,.58),
+      0 0 26px rgba(43,255,136,.16),
+      inset 0 1px 0 rgba(255,255,255,.9),
+      inset 1px 0 0 rgba(255,255,255,.5),
+      inset -1px 0 0 rgba(0,229,255,.30),
+      inset 0 -1px 0 rgba(43,255,136,.28),
+      inset 0 0 22px rgba(255,255,255,.14);
+    animation: did1PromoFloaty 4.6s ease-in-out infinite;
+    transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  /* hanya HP teratas yang kaca. Kartu belakang yang mengintip tampil
+     sebagai HP biasa yang gelap dan tidak transparan, supaya tidak
+     terbaca sebagai lapisan kaca di samping HP teratas. */
+  .did1-promo-slide:not(.did1-promo-front) .did1-promo-phone {
+    background: linear-gradient(160deg, #22332c, #0a1511 60%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(170, 215, 200, .32);
+    box-shadow: 0 18px 34px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .did1-promo-slide:not(.did1-promo-front) .did1-promo-screen { background: #dde4e0; }
+  .did1-promo-slide:not(.did1-promo-front) .did1-promo-phone::before,
+  .did1-promo-slide:not(.did1-promo-front) .did1-promo-phone::after {
+    background: #2a3431;
+    box-shadow: none;
+  }
+  .did1-promo-slide:nth-child(2) .did1-promo-phone { animation-delay: .7s; }
+  .did1-promo-slide:nth-child(3) .did1-promo-phone { animation-delay: 1.3s; }
+  .did1-promo-slide:nth-child(4) .did1-promo-phone { animation-delay: .4s; }
+  .did1-promo-slide:nth-child(5) .did1-promo-phone { animation-delay: 1s; }
+  @keyframes did1PromoFloaty {
+    0%, 100% { transform: translateY(0) rotate(-1.1deg) rotateX(3deg) rotateY(-7deg); }
+    50% { transform: translateY(-9px) rotate(.6deg) rotateX(1deg) rotateY(-2deg); }
+  }
+  .did1-promo-phone::before, .did1-promo-phone::after {
+    content: ""; position: absolute; right: -3px; width: 3px; border-radius: 2px;
+    background: linear-gradient(180deg, rgba(235,255,248,.95), rgba(120,215,195,.75));
+    box-shadow: 1px 1px 0 rgba(70,170,160,.35);
+  }
+  .did1-promo-phone::before { top: 84px; height: 44px; }
+  .did1-promo-phone::after { top: 138px; height: 62px; }
+  .did1-promo-screen {
+    position: relative;
+    background: linear-gradient(165deg, rgba(255,255,255,.97), rgba(244,255,250,.93));
+    color: #111;
+    border-radius: 22px;
+    padding: 16px 11px 12px;
+    overflow: hidden;
+    text-align: left;
+  }
+  .did1-promo-screen::before {
+    content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    width: 52px; height: 7px; border-radius: 999px; background: #0b0f0e;
+  }
+  .did1-promo-screen::after {
+    /* kilau kaca sangat tipis di pojok layar; UI aplikasi tetap jelas */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.04) 30%, transparent 48%);
+  }
+  .did1-promo-app-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 9px;
+  }
+  .did1-promo-app-head b { font-size: 12.5px; letter-spacing: -.01em; }
+  .did1-promo-app-head .did1-promo-net {
+    font-size: 8.5px; font-weight: 700; color: #555;
+    border: 1px solid #d8dde2; border-radius: 999px; padding: 2px 7px; background: #f4f6f8;
+  }
+  .did1-promo-status-panel {
+    background: #eef1f4; border: 1px solid #dde3e8; border-radius: 10px;
+    padding: 8px 9px; margin-bottom: 10px;
+    font-size: 9px; line-height: 1.5; color: #222;
+  }
+  .did1-promo-status-panel .did1-promo-ok { color: #0a9d4d; font-weight: 700; }
+  .did1-promo-app-sec { margin-bottom: 10px; border-radius: 10px; }
+  .did1-promo-app-sec h3 { margin: 0 0 6px; font-size: 11px; font-weight: 800; }
+  .did1-promo-app-sec .did1-promo-note { font-size: 8.5px; color: #666; line-height: 1.45; margin: 0 0 6px; }
+  .did1-promo-app-btn {
+    display: block; width: 100%; text-align: center;
+    background: #111; color: #fff; border-radius: 8px;
+    padding: 7px 6px; font-size: 9.5px; font-weight: 700;
+  }
+  .did1-promo-app-btn.did1-promo-light {
+    background: #fff; color: #111; border: 1.5px solid #111;
+  }
+  .did1-promo-field { margin-bottom: 6px; }
+  .did1-promo-field label { display: block; font-size: 8.5px; color: #555; margin-bottom: 3px; font-weight: 600; }
+  .did1-promo-field .did1-promo-box {
+    border: 1px solid #cfd6dd; border-radius: 7px; background: #fbfcfd;
+    padding: 5px 7px; font-size: 9px; color: #333;
+    font-family: ui-monospace, Consolas, monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .did1-promo-hl {
+    outline: 2px solid #00c853; outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(0, 200, 83, .14);
+  }
+  .did1-promo-chip {
+    position: absolute; z-index: 2;
+    padding: 6px 11px; border-radius: 999px;
+    background: #06251a;
+    border: 1px solid rgba(120,255,205,.65);
+    color: #2bff88; font-size: 10.5px; font-weight: 800; letter-spacing: .08em;
+    font-family: ui-monospace, Consolas, monospace;
+    box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 14px rgba(43,255,136,.3);
+    text-shadow: 0 1px 6px rgba(0,0,0,.7);
+    white-space: nowrap;
+  }
+  .did1-promo-chip .did1-promo-red { color: #ff2d2d; }
+  .did1-promo-chip.did1-promo-right { right: 4px; top: -8px; transform: rotate(3deg); }
+  .did1-promo-chip.did1-promo-left { left: 2px; bottom: -4px; transform: rotate(-3deg); }
+
+  /* ===== petunjuk geser ===== */
+  .did1-promo-hint {
+    text-align: center; margin: 2px 0 0;
+    font-size: 12px; color: rgba(190, 240, 215, .66);
+    font-family: ui-monospace, Consolas, monospace; letter-spacing: .06em;
+  }
+
+  /* ===== kartu penjelasan ===== */
+  .explain {
+    margin-top: 26px;
+    border-radius: 22px;
+    border: 1px solid rgba(0, 229, 255, .22);
+    border-top: 3px solid #00e5a0;
+    background: linear-gradient(180deg, rgba(6, 26, 40, .88), rgba(4, 18, 32, .92));
+    padding: 24px 22px 28px;
+    box-shadow: 0 16px 34px rgba(0,0,0,.42);
+  }
+  .explain h2 {
+    margin: 0 0 16px; font-size: 14px; letter-spacing: .3em;
+    color: #22d3ee; font-weight: 800;
+  }
+  /* ===== banner promosi DiD1 Auto Mint (tumpukan kartu HP kaca 3D) ===== */
+  .did1-promo-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .did1-promo-carousel{margin-bottom:22px}
+  @media (max-width:380px){
+    .did1-promo-carousel{margin-inline:-12px}
+    .did1-promo-phone{width:186px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .did1-promo-phone,.did1-promo-mint-guide .did1-promo-guide-arrow,
+    .auto-mint-badge.did1-promo-guide-pulse{animation:none}
+    .did1-promo-slide,.did1-promo-slide .did1-promo-kicker,.did1-promo-slide h2,
+    .did1-promo-slide p,.did1-promo-slide .did1-promo-num,.did1-promo-slide .did1-promo-chip{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -575,7 +899,7 @@
 <div class="bubble-field" id="bubbleField" aria-hidden="true"></div>
 <canvas class="firework-canvas" id="fireworkCanvas" aria-hidden="true"></canvas>
 
-<a class="auto-mint-badge" href="#nft-minting" aria-label="AUTO Mint — ke bagian NFT minting"><span class="auto">AUTO</span><span class="mint"><i class="mint-dot" aria-hidden="true"></i>Mint<i class="mint-cursor" aria-hidden="true">_</i></span></a>
+<a class="auto-mint-badge" id="did1AutoMintBtn" href="/auto-mint/" aria-label="Download DiD1 Auto Mint"><span class="auto">AUTO</span><span class="mint"><i class="mint-dot" aria-hidden="true"></i>Mint<i class="mint-cursor" aria-hidden="true">_</i></span></a>
 
 <div class="top-controls">
   <div class="lang-toggle" role="group" aria-label="Pilih bahasa">
@@ -663,6 +987,183 @@
   <section id="nft-minting">
     <p class="tools-note">Tools 🛠️ yang kupake: minting, chart, swap</p>
     <div class="sec-head"><h2>NFT minting</h2><span class="tag">FCFS</span></div>
+    <div class="did1-promo-mint-guide-row">
+          <button class="did1-promo-mint-guide" id="did1PromoMintGuide" type="button" aria-label="Ketuk AUTO Mint di atas">
+            <span class="did1-promo-guide-arrow" aria-hidden="true">↑</span>
+            <span>Ketuk <span class="did1-promo-guide-auto">AUTO</span> <span class="did1-promo-guide-mint">Mint</span> di atas</span>
+          </button>
+        </div>
+
+        <!-- ===== BANNER PROMOSI TUMPUKAN KARTU (di titik tanda hijau) ===== -->
+        <section class="did1-promo-carousel" aria-label="Banner promosi DiD1 Auto Mint">
+          <div class="did1-promo-stack" id="did1PromoStack" tabindex="0" role="region" aria-label="Tumpukan kartu banner promosi. Geser kartu teratas ke kiri atau kanan untuk melihat kartu berikutnya.">
+
+            <!-- Slide 1 -->
+            <article class="did1-promo-slide" aria-roledescription="did1-promo-slide" aria-label="1 dari 5: Mint NFT otomatis dari HP">
+              <span class="did1-promo-num">01 / 05</span>
+              <div class="did1-promo-kicker">DID1 AUTO MINT</div>
+              <h2><span class="did1-promo-auto-red">AUTO</span><br><span class="did1-promo-mint-green">● Mint_</span></h2>
+              <p>Mint NFT otomatis langsung dari HP. Tanpa Termux, tanpa tanda tangan manual.</p>
+              <div class="did1-promo-phone-wrap">
+                <span class="did1-promo-chip did1-promo-right">TANPA TERMUX</span>
+                <div class="did1-promo-phone"><div class="did1-promo-screen">
+                  <div class="did1-promo-app-head"><b>DiD1 Auto Mint</b><span class="did1-promo-net">Sepolia</span></div>
+                  <div class="did1-promo-status-panel">
+                    <span class="did1-promo-ok">●</span> ONLINE — internet HP terhubung<br>
+                    <span class="did1-promo-ok">●</span> RPC: terhubung<br>
+                    <span class="did1-promo-ok">●</span> Jadwal: aktif menunggu waktu target
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>1. Wallet Burner</h3>
+                    <span class="did1-promo-app-btn">Buat Wallet Burner Baru</span>
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>2. Konfigurasi Mint</h3>
+                    <div class="did1-promo-field"><label>Alamat kontrak</label><div class="did1-promo-box">0x…</div></div>
+                    <div class="did1-promo-field"><label>Fungsi mint</label><div class="did1-promo-box">mint(uint256)</div></div>
+                  </div>
+                  <div class="did1-promo-app-sec" style="margin-bottom:0">
+                    <h3>3. Cek &amp; Simulasi (aman, tanpa transaksi)</h3>
+                    <span class="did1-promo-app-btn did1-promo-light">Cek Koneksi / Doctor</span>
+                  </div>
+                </div></div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="did1-promo-slide" aria-roledescription="did1-promo-slide" aria-label="2 dari 5: Mint terjadwal otomatis">
+              <span class="did1-promo-num">02 / 05</span>
+              <div class="did1-promo-kicker">JADWAL OTOMATIS</div>
+              <h2>Mint Terjadwal, Jalan Sendiri</h2>
+              <p>Atur waktu targetnya. Saat jam mint tiba, aplikasi mengecek lalu mengirim transaksi otomatis.</p>
+              <div class="did1-promo-phone-wrap">
+                <span class="did1-promo-chip did1-promo-left">JADWAL AKTIF</span>
+                <div class="did1-promo-phone"><div class="did1-promo-screen">
+                  <div class="did1-promo-app-head"><b>DiD1 Auto Mint</b><span class="did1-promo-net">Sepolia</span></div>
+                  <div class="did1-promo-status-panel did1-promo-hl">
+                    <span class="did1-promo-ok">●</span> ONLINE — internet HP terhubung<br>
+                    <span class="did1-promo-ok">●</span> RPC: terhubung<br>
+                    <span class="did1-promo-ok">●</span> Jadwal: aktif menunggu waktu target
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>1. Wallet Burner</h3>
+                    <span class="did1-promo-app-btn">Buat Wallet Burner Baru</span>
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>2. Konfigurasi Mint</h3>
+                    <div class="did1-promo-field"><label>Alamat kontrak</label><div class="did1-promo-box">0x…</div></div>
+                    <div class="did1-promo-field"><label>Fungsi mint</label><div class="did1-promo-box">mint(uint256)</div></div>
+                  </div>
+                  <div class="did1-promo-app-sec" style="margin-bottom:0">
+                    <h3>3. Cek &amp; Simulasi (aman, tanpa transaksi)</h3>
+                    <span class="did1-promo-app-btn did1-promo-light">Cek Koneksi / Doctor</span>
+                  </div>
+                </div></div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="did1-promo-slide" aria-roledescription="did1-promo-slide" aria-label="3 dari 5: Status ONLINE, OFFLINE, dan RPC">
+              <span class="did1-promo-num">03 / 05</span>
+              <div class="did1-promo-kicker">STATUS JELAS</div>
+              <h2>ONLINE / OFFLINE Selalu Terlihat</h2>
+              <p>Status internet, koneksi RPC, dan jadwal tampil jelas di panel atas aplikasi.</p>
+              <div class="did1-promo-phone-wrap">
+                <span class="did1-promo-chip did1-promo-right"><span class="did1-promo-red">●</span> RPC TERHUBUNG</span>
+                <div class="did1-promo-phone"><div class="did1-promo-screen">
+                  <div class="did1-promo-app-head"><b>DiD1 Auto Mint</b><span class="did1-promo-net">Sepolia</span></div>
+                  <div class="did1-promo-status-panel did1-promo-hl">
+                    <span class="did1-promo-ok">●</span> ONLINE — internet HP terhubung<br>
+                    <span class="did1-promo-ok">●</span> RPC: terhubung<br>
+                    <span class="did1-promo-ok">●</span> Jadwal: aktif menunggu waktu target
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>1. Wallet Burner</h3>
+                    <span class="did1-promo-app-btn">Buat Wallet Burner Baru</span>
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>2. Konfigurasi Mint</h3>
+                    <div class="did1-promo-field"><label>Alamat kontrak</label><div class="did1-promo-box">0x…</div></div>
+                    <div class="did1-promo-field"><label>Fungsi mint</label><div class="did1-promo-box">mint(uint256)</div></div>
+                  </div>
+                  <div class="did1-promo-app-sec" style="margin-bottom:0">
+                    <h3>3. Cek &amp; Simulasi (aman, tanpa transaksi)</h3>
+                    <span class="did1-promo-app-btn did1-promo-light">Cek Koneksi / Doctor</span>
+                  </div>
+                </div></div>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="did1-promo-slide" aria-roledescription="did1-promo-slide" aria-label="4 dari 5: Simulasi sebelum mint">
+              <span class="did1-promo-num">04 / 05</span>
+              <div class="did1-promo-kicker">CEK &amp; SIMULASI</div>
+              <h2>Simulasi Dulu, Baru Mint</h2>
+              <p>Pastikan mint bisa berjalan sebelum transaksi dikirim. Aman, tanpa transaksi sungguhan.</p>
+              <div class="did1-promo-phone-wrap">
+                <span class="did1-promo-chip did1-promo-left">AMAN ✓</span>
+                <div class="did1-promo-phone"><div class="did1-promo-screen">
+                  <div class="did1-promo-app-head"><b>DiD1 Auto Mint</b><span class="did1-promo-net">Sepolia</span></div>
+                  <div class="did1-promo-status-panel">
+                    <span class="did1-promo-ok">●</span> ONLINE — internet HP terhubung<br>
+                    <span class="did1-promo-ok">●</span> RPC: terhubung<br>
+                    <span class="did1-promo-ok">●</span> Jadwal: aktif menunggu waktu target
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>1. Wallet Burner</h3>
+                    <span class="did1-promo-app-btn">Buat Wallet Burner Baru</span>
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>2. Konfigurasi Mint</h3>
+                    <div class="did1-promo-field"><label>Alamat kontrak</label><div class="did1-promo-box">0x…</div></div>
+                    <div class="did1-promo-field"><label>Fungsi mint</label><div class="did1-promo-box">mint(uint256)</div></div>
+                  </div>
+                  <div class="did1-promo-app-sec did1-promo-hl" style="margin-bottom:0">
+                    <h3>3. Cek &amp; Simulasi (aman, tanpa transaksi)</h3>
+                    <span class="did1-promo-app-btn did1-promo-light">Cek Koneksi / Doctor</span>
+                  </div>
+                </div></div>
+              </div>
+            </article>
+
+            <!-- Slide 5 -->
+            <article class="did1-promo-slide" aria-roledescription="did1-promo-slide" aria-label="5 dari 5: Wallet burner terenkripsi">
+              <span class="did1-promo-num">05 / 05</span>
+              <div class="did1-promo-kicker">WALLET BURNER</div>
+              <h2>Terenkripsi, Anti Mint Dua Kali</h2>
+              <p>Wallet burner tersimpan terenkripsi di HP, lengkap dengan pelindung anti mint dua kali.</p>
+              <div class="did1-promo-phone-wrap">
+                <span class="did1-promo-chip did1-promo-right">ANTI MINT 2×</span>
+                <div class="did1-promo-phone"><div class="did1-promo-screen">
+                  <div class="did1-promo-app-head"><b>DiD1 Auto Mint</b><span class="did1-promo-net">Sepolia</span></div>
+                  <div class="did1-promo-status-panel">
+                    <span class="did1-promo-ok">●</span> ONLINE — internet HP terhubung<br>
+                    <span class="did1-promo-ok">●</span> RPC: terhubung<br>
+                    <span class="did1-promo-ok">●</span> Jadwal: aktif menunggu waktu target
+                  </div>
+                  <div class="did1-promo-app-sec did1-promo-hl">
+                    <h3>1. Wallet Burner</h3>
+                    <p class="did1-promo-note">Tersimpan terenkripsi di HP ini.</p>
+                    <span class="did1-promo-app-btn">Buat Wallet Burner Baru</span>
+                  </div>
+                  <div class="did1-promo-app-sec">
+                    <h3>2. Konfigurasi Mint</h3>
+                    <div class="did1-promo-field"><label>Alamat kontrak</label><div class="did1-promo-box">0x…</div></div>
+                    <div class="did1-promo-field"><label>Fungsi mint</label><div class="did1-promo-box">mint(uint256)</div></div>
+                  </div>
+                  <div class="did1-promo-app-sec" style="margin-bottom:0">
+                    <h3>3. Cek &amp; Simulasi (aman, tanpa transaksi)</h3>
+                    <span class="did1-promo-app-btn did1-promo-light">Cek Koneksi / Doctor</span>
+                  </div>
+                </div></div>
+              </div>
+            </article>
+
+          </div>
+
+          <p class="did1-promo-hint">&lt; geser kartu teratas kiri–kanan &gt;</p>
+          <p class="did1-promo-sr-only" id="did1PromoStackLive" aria-live="polite"></p>
+        </section>
     <div class="minting-card">
       <p class="minting-label">Penjelasan</p>
       <p>Dalam NFT minting, pengguna FCFS sering kali harus bersaing dengan bot dan kecepatan pengguna lain. Tidak jarang terlambat, kehabisan kuota, atau kehilangan kesempatan mint.</p>
@@ -2731,6 +3232,241 @@
       Math.round(acak(lebar < 560 ? 40 : 62, lebar < 560 ? 62 : 96)),
       acak(3.2, 4.8), Math.random() < 0.3 ? "cincin" : "bola");
   });
+})();
+</script>
+<script>
+/* Banner promosi DiD1 Auto Mint: tumpukan kartu HP kaca 3D */
+(function () {
+  var stack = document.getElementById('did1PromoStack');
+  var slides = Array.prototype.slice.call(stack.querySelectorAll('.did1-promo-slide'));
+  var live = document.getElementById('did1PromoStackLive');
+  var mintGuide = document.getElementById('did1PromoMintGuide');
+  var autoMintBtn = document.getElementById('did1AutoMintBtn');
+  var N = slides.length;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* urutan tumpukan: order[0] = kartu teratas, order[N-1] = paling belakang */
+  var order = slides.map(function (_, i) { return i; });
+  var animating = false; /* kartu teratas sedang terbang keluar tumpukan */
+
+  /* posisi tiap kedalaman tumpukan: kartu belakang bergeser ke kanan-bawah,
+     miring, mengecil, dan meredup seperti tumpukan kartu sungguhan */
+  var DEPTH = [
+    { x: 0,  y: 0,  r: 0,   s: 1,     o: 1 },
+    { x: 15, y: 12, r: 1.8, s: 0.97,  o: 0.95 },
+    { x: 28, y: 22, r: 3.2, s: 0.945, o: 0.86 },
+    { x: 39, y: 30, r: 4.4, s: 0.925, o: 0.74 },
+    { x: 48, y: 37, r: 5.4, s: 0.905, o: 0.62 }
+  ];
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* gaya pada kedalaman pecahan (saat kartu belakang sedang maju) */
+  function depthStyle(ed) {
+    ed = clamp(ed, 0, DEPTH.length - 1);
+    var i = Math.floor(ed);
+    var f = ed - i;
+    var a = DEPTH[i];
+    var b = DEPTH[Math.min(i + 1, DEPTH.length - 1)];
+    return {
+      x: lerp(a.x, b.x, f),
+      y: lerp(a.y, b.y, f),
+      r: lerp(a.r, b.r, f),
+      s: lerp(a.s, b.s, f),
+      o: lerp(a.o, b.o, f)
+    };
+  }
+
+  function updateMeta() {
+    var top = order[0];
+    var title = slides[top].querySelector('h2');
+    live.textContent = 'Banner ' + (top + 1) + ' dari ' + N +
+      (title ? ': ' + title.textContent.replace(/\s+/g, ' ').trim() : '');
+  }
+
+  /* petunjuk kecil dekat banner: arahkan pandangan ke tombol atas,
+     lalu beri denyut singkat pada tombol AUTO Mint_ */
+  var guideTimer = null;
+  mintGuide.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    autoMintBtn.classList.remove('did1-promo-guide-pulse');
+    void autoMintBtn.offsetWidth;
+    autoMintBtn.classList.add('did1-promo-guide-pulse');
+    if (guideTimer) clearTimeout(guideTimer);
+    guideTimer = setTimeout(function () {
+      autoMintBtn.classList.remove('did1-promo-guide-pulse');
+    }, 1700);
+  });
+
+  /* gambar tumpukan. progress 0..1 = seberapa jauh kartu belakang sudah
+     naik/maju mengisi posisi kartu teratas yang sedang digeser.
+     skipEl = kartu teratas yang transform-nya diatur jari/animasi keluar. */
+  function render(progress, skipEl) {
+    order.forEach(function (slideIdx, depth) {
+      var el = slides[slideIdx];
+      el.style.zIndex = String(60 - depth);
+      el.classList.toggle('did1-promo-front', depth === 0);
+      el.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+      if (el === skipEl) return;
+      var ed = depth === 0 ? 0 : Math.max(0, depth - progress);
+      var st = depthStyle(ed);
+      el.style.transform =
+        'translate(' + st.x.toFixed(1) + 'px,' + st.y.toFixed(1) + 'px)' +
+        ' rotate(' + st.r.toFixed(2) + 'deg) scale(' + st.s.toFixed(4) + ')';
+      el.style.opacity = st.o.toFixed(3);
+      /* teks hanya di kartu teratas; teks kartu berikutnya muncul
+         setelah kartu teratas cukup jauh bergeser */
+      var textO = depth === 0 ? 1
+        : depth === 1 ? clamp((progress - 0.45) / 0.55, 0, 1)
+        : 0;
+      el.style.setProperty('--text-o', textO.toFixed(3));
+    });
+  }
+
+  /* tinggi tumpukan mengikuti kartu tertinggi + ruang kartu belakang */
+  function fitStack() {
+    var h = 0;
+    slides.forEach(function (s) { h = Math.max(h, s.offsetHeight); });
+    if (h > 0) stack.style.height = (h + 58) + 'px';
+  }
+
+  /* transform kartu teratas saat mengikuti jari: menyamping dengan
+     rotasi dan putaran 3D halus, sedikit menurun seperti kartu digeser */
+  function dragTransform(dx) {
+    var k = reduced ? 0.35 : 1;
+    var r = clamp(dx * 0.035, -9, 9) * k;
+    var ry = clamp(-dx * 0.06, -16, 16) * k;
+    var y = Math.abs(dx) * 0.05;
+    return 'translate(' + dx.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' +
+      ' rotate(' + r.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(1.012)';
+  }
+
+  /* kartu teratas dilepas cukup jauh: terbang keluar ke arah geseran,
+     lalu menyelip masuk ke belakang tumpukan */
+  function sendTopToBack(dir, startDx) {
+    if (animating) return;
+    animating = true;
+    stack.classList.remove('did1-promo-no-trans');
+    var topEl = slides[order[0]];
+    render(1, topEl); /* kartu belakang naik/maju mengisi posisi */
+    var flyX = dir * (stack.clientWidth * 0.72 + 100);
+    var flyY = Math.abs(flyX) * 0.07;
+    var endTransform =
+      'translate(' + flyX.toFixed(1) + 'px,' + flyY.toFixed(1) + 'px)' +
+      ' rotate(' + (dir * 12) + 'deg) rotateY(' + (-dir * 18) + 'deg) scale(0.98)';
+    var anim = topEl.animate(
+      [
+        { transform: dragTransform(startDx || 0), opacity: 1 },
+        { transform: endTransform, opacity: 0.12 }
+      ],
+      {
+        duration: reduced ? 1 : 250,
+        easing: 'cubic-bezier(.45,0,.75,.45)',
+        fill: 'forwards'
+      }
+    );
+    anim.onfinish = function () {
+      order.push(order.shift());
+      updateMeta();
+      /* letakkan di belakang: mulai dari posisi terbang keluar,
+         lalu transisi menyelip masuk di belakang kartu lain */
+      topEl.style.transform = endTransform;
+      topEl.style.opacity = '0.12';
+      anim.cancel();
+      void topEl.offsetWidth; /* paksa reflow agar transisi berjalan */
+      render(0);
+      animating = false;
+    };
+  }
+
+  /* kartu paling belakang dibawa ke depan dengan tombol panah keyboard */
+  function bringBackCardToFront() {
+    if (animating) return;
+    stack.classList.remove('did1-promo-no-trans');
+    order.unshift(order.pop());
+    updateMeta();
+    render(0);
+  }
+
+  stack.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); bringBackCardToFront(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); sendTopToBack(-1, 0); }
+  });
+
+  /* ---- geser tumpukan dengan jari/mouse ----
+     touch-action: pan-y, jadi geseran vertikal tetap men-scroll halaman,
+     geseran horizontal menggerakkan kartu teratas mengikuti jari persis */
+  var drag = null;
+
+  stack.addEventListener('pointerdown', function (e) {
+    if (animating || drag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = {
+      id: e.pointerId,
+      startX: e.clientX,
+      dx: 0,
+      lastX: e.clientX,
+      lastT: performance.now(),
+      vx: 0
+    };
+    try { stack.setPointerCapture(e.pointerId); } catch (err) {}
+    stack.classList.add('did1-promo-no-trans', 'did1-promo-grabbing');
+    /* rapikan dulu bila ada kartu yang masih menyelip ke belakang */
+    render(0, slides[order[0]]);
+  });
+
+  stack.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.startX;
+    var now = performance.now();
+    var dt = now - drag.lastT;
+    if (dt > 0) {
+      var v = (e.clientX - drag.lastX) / dt; /* px per ms */
+      drag.vx = drag.vx * 0.7 + v * 0.3;
+      drag.lastX = e.clientX;
+      drag.lastT = now;
+    }
+    var topEl = slides[order[0]];
+    topEl.style.transform = dragTransform(drag.dx);
+    topEl.style.opacity = '1';
+    /* kartu belakang maju mengikuti jauhnya geseran */
+    render(Math.min(Math.abs(drag.dx) / 115, 1), topEl);
+  });
+
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = drag.dx;
+    var vx = drag.vx;
+    drag = null;
+    stack.classList.remove('did1-promo-grabbing');
+    var farEnough = Math.abs(dx) > 64;
+    var flicked = Math.abs(dx) > 26 && Math.abs(vx) > 0.5;
+    if (e.type === 'pointerup' && (farEnough || flicked)) {
+      /* cukup jauh: kartu teratas pindah ke belakang, kiri atau kanan */
+      sendTopToBack(dx !== 0 ? Math.sign(dx) : Math.sign(vx), dx);
+    } else {
+      /* geseran pendek: tumpukan kembali rapi seperti semula */
+      stack.classList.remove('did1-promo-no-trans');
+      render(0);
+    }
+  }
+  stack.addEventListener('pointerup', endDrag);
+  stack.addEventListener('pointercancel', endDrag);
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      fitStack();
+      if (!drag && !animating) render(0);
+    }, 150);
+  });
+  window.addEventListener('load', fitStack);
+
+  fitStack();
+  render(0);
+  updateMeta();
 })();
 </script>
 </body>
