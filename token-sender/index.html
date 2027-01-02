@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>DiD1 Token Sender — Download</title>
+  <meta name="description" content="Download aplikasi Android DiD1 Token Sender v1.0.0.">
+  <style>
+    :root { color-scheme: dark; --bg:#0a0a0a; --panel:#151515; --text:#f5f5f5; --muted:#b8b8b8; --line:#333; --ok:#35d07f; --bad:#ff6b6b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    main { width:min(760px,100%); margin:0 auto; padding:28px 18px 48px; }
+    .badge { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:4px 12px; color:var(--muted); font-size:14px; }
+    h1 { font-size:clamp(34px,8vw,56px); line-height:1.05; margin:16px 0 10px; letter-spacing:-.03em; }
+    h2 { margin:30px 0 10px; font-size:24px; }
+    p, li { color:var(--muted); }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px; margin:22px 0; }
+    .download { display:block; width:100%; border:0; border-radius:14px; padding:15px 18px; margin-top:14px; background:#f5f5f5; color:#0a0a0a; font-size:18px; font-weight:800; text-align:center; text-decoration:none; cursor:pointer; }
+    .download:active { transform:scale(.99); }
+    code { overflow-wrap:anywhere; color:var(--text); }
+    .small { font-size:14px; }
+    footer { border-top:1px solid var(--line); margin-top:36px; padding-top:18px; color:var(--muted); font-size:14px; }
+    a { color:var(--text); }
+    .pay { background:#101613; border:1px solid #1f3d28; border-radius:20px; padding:20px; margin:22px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .pay h2 { color:#00ff88; margin-top:0; }
+    .pay label { display:block; margin:16px 0 6px; font-size:14px; color:#00ff88; }
+    .pay .opt { display:block; border:1px solid #1f3d28; border-radius:10px; padding:13px; margin-top:8px; cursor:pointer; color:#e8f5e9; }
+    .pay .opt input { margin-right:9px; accent-color:#00ff88; }
+    .pay .opt:has(input:checked) { border-color:#00ff88; background:#0a1a10; }
+    .pay button { width:100%; padding:14px; margin-top:14px; border:0; border-radius:8px; background:#00ff88; color:#04140a; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer; min-height:52px; }
+    .pay button:disabled { opacity:.55; cursor:wait; }
+    .pay button.ghost { background:#101613; color:#00ff88; border:1px solid #00ff88; }
+    .pay button.small { width:auto; padding:9px 13px; font-size:13px; margin:7px 0 0; min-height:42px; }
+    .pay .val { word-break:break-all; background:#050807; border:1px dashed #1f3d28; border-radius:8px; padding:12px; margin-top:6px; font-size:15px; line-height:1.5; color:#e8f5e9; }
+    .pay .big { font-size:27px; font-weight:800; color:#00ff88; text-align:center; }
+    .pay #pay-msg { white-space:pre-wrap; background:#050807; border:1px dashed #1f3d28; border-radius:8px; padding:12px; margin-top:14px; display:none; line-height:1.6; font-size:14px; color:#e8f5e9; }
+    .pay #pay-order, .pay #pay-codebox { display:none; }
+    .pay #pay-codebox { border:2px solid #00ff88; border-radius:12px; padding:16px; margin-top:16px; text-align:center; background:#04140a; }
+    .pay .warn { color:#ffd54f; font-size:13px; line-height:1.7; margin-top:12px; }
+    .pay .red { color:#ff5252; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge">DiD1 • Android</span>
+  <h1>DiD1 Token Sender</h1>
+  <p>Aplikasi Android mandiri untuk kirim token EVM otomatis. Wallet burner dibuat di HP, private key disimpan terenkripsi, ada indikator ONLINE/OFFLINE, simulasi, dan pengiriman terjadwal otomatis.</p>
+
+  <section class="panel" aria-labelledby="download-title">
+    <h2 id="download-title" style="margin-top:0">Download aplikasi</h2>
+    <a class="download" href="DiD1-Token-Sender-v1.0.0.apk" download>Download DiD1 Token Sender v1.0.0</a>
+    <p class="small">Ukuran APK 107.172 bytes (sekitar 105 KB). Android 8.0 atau lebih baru.</p>
+  </section>
+
+  <section class="pay" aria-labelledby="pay-title">
+    <h2 id="pay-title">&gt; Bayar Langganan_</h2>
+    <p>Bayar pakai USDT, kode langganan acak diterbitkan otomatis sesudah pembayaran terkonfirmasi di blockchain. Satu kode hanya untuk satu perangkat, masa aktif mulai saat pertama diaktifkan di aplikasi.</p>
+
+    <label>Pilih paket</label>
+    <label class="opt"><input type="radio" name="pay-days" value="7" checked>7 hari — 1 USDT</label>
+    <label class="opt"><input type="radio" name="pay-days" value="30">30 hari — 6 USDT</label>
+
+    <label>Pilih jaringan</label>
+    <label class="opt"><input type="radio" name="pay-chain" value="base" checked>Base (USDT)</label>
+    <label class="opt"><input type="radio" name="pay-chain" value="bnb">BNB Chain (USDT BEP20)</label>
+
+    <button id="pay-create" type="button">Buat pesanan</button>
+
+    <div id="pay-order">
+      <label>Jumlah persis yang harus dikirim (USDT)</label>
+      <div class="val big" id="pay-amount"></div>
+      <button class="small ghost" type="button" data-copy="pay-amount">Salin jumlah</button>
+
+      <label>Alamat penerima</label>
+      <div class="val" id="pay-recipient"></div>
+      <button class="small ghost" type="button" data-copy="pay-recipient">Salin alamat</button>
+
+      <label>Jaringan &amp; token</label>
+      <div class="val" id="pay-net"></div>
+
+      <label>Batas waktu pembayaran</label>
+      <div class="val" id="pay-deadline"></div>
+
+      <div class="warn">PENTING: kirim <b>persis</b> jumlah di atas, token USDT, hanya di jaringan yang dipilih. Angka unik di belakang koma dipakai mencocokkan pembayaran Anda — <span class="red">jangan dibulatkan</span>. Salah jaringan, salah token, atau jumlah tidak persis bisa membuat kode tidak terbit otomatis. Tetap di halaman ini sampai kode tampil.</div>
+
+      <button id="pay-check" type="button">Saya sudah bayar — cek pembayaran</button>
+    </div>
+
+    <div id="pay-codebox">
+      <p>Kode langganan Anda — salin sekarang, <b>hanya ditampilkan sekali</b>:</p>
+      <div class="val big" id="pay-code"></div>
+      <button type="button" data-copy="pay-code">Salin kode</button>
+      <div class="warn">Masukkan kode ini di bagian Langganan aplikasi DiD1 Token Sender. Server tidak menyimpan kode aslinya, jadi kode tidak bisa ditampilkan lagi sesudah halaman ditutup.</div>
+    </div>
+
+    <div id="pay-msg" role="status"></div>
+  </section>
+
+  <h2>Fitur utama</h2>
+  <ul>
+    <li>Tanda ONLINE/OFFLINE, status RPC, dan status jadwal.</li>
+    <li>Wallet burner dibuat langsung di aplikasi dan terenkripsi Android Keystore.</li>
+    <li>Pilihan jaringan EVM: Sepolia, Ethereum, Base, Polygon, Arbitrum, Optimism, BNB Chain, dan Kustom. RPC dan Chain ID terisi otomatis.</li>
+    <li>Kirim token native dan ERC-20, cek koneksi/Doctor dan simulasi sebelum kirim.</li>
+    <li>Pengiriman token terjadwal otomatis di latar belakang.</li>
+    <li>Pelindung anti-kirim-dua-kali dan konfirmasi ketik KIRIM.</li>
+    <li>Riwayat Log Progres persisten di bagian bawah aplikasi.</li>
+  </ul>
+
+  <h2>Cara pasang</h2>
+  <ol>
+    <li>Download APK dari halaman ini.</li>
+    <li>Ketuk file APK untuk memasang.</li>
+    <li>Bila Android meminta, izinkan “Install dari sumber ini”.</li>
+    <li>Buka DiD1 Token Sender, isi kode langganan di bagian Langganan, lalu aktifkan.</li>
+    <li>Buat wallet burner, lalu backup private key di kertas.</li>
+    <li>Uji dulu di Sepolia: Doctor, lalu Simulasi, sebelum kirim sungguhan.</li>
+  </ol>
+
+  <h2>Keamanan</h2>
+  <p>Gunakan wallet burner khusus dan isi dana secukupnya untuk token yang dikirim dan gas. Jangan pernah membagikan private key atau seed phrase kepada siapa pun. Transaksi blockchain yang sudah terkirim tidak bisa dibatalkan.</p>
+  <p class="small">SHA-256 APK v1.0.0:<br><code>121bb028d66e0020649572760ddf71e626a61cf66e485a2e0577ec7b7044da13</code></p>
+
+  <footer>
+    <a href="/">Kembali ke did1.web.id</a>
+  </footer>
+</main>
+<script>
+(function(){
+  var API = 'https://did1-subscription.syahruelk4.workers.dev';
+  var orderId = null, pollTimer = null, checking = false;
+  function $(id){ return document.getElementById(id); }
+  function show(t){ var m = $('pay-msg'); m.style.display = 'block'; m.textContent = t; }
+  function picked(name){ return document.querySelector('input[name="' + name + '"]:checked').value; }
+  async function copyText(id, btn){
+    var t = $(id).textContent.trim();
+    try {
+      await navigator.clipboard.writeText(t);
+      if (btn) { var old = btn.textContent; btn.textContent = 'Tersalin'; setTimeout(function(){ btn.textContent = old; }, 2000); }
+      show('Tersalin: ' + t);
+    } catch(e) { show('Salin manual: ' + t); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyText(btn.getAttribute('data-copy'), btn); });
+  });
+  async function createOrder(){
+    var btn = $('pay-create'); btn.disabled = true;
+    try {
+      var r = await fetch(API + '/api/pay/orders', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ days: Number(picked('pay-days')), chain: picked('pay-chain') })
+      });
+      var d = await r.json().catch(function(){ return {}; });
+      if (!r.ok || !d.order) throw new Error(d.message || ('HTTP ' + r.status));
+      orderId = d.order.orderId;
+      $('pay-amount').textContent = d.order.amountUsdt;
+      $('pay-recipient').textContent = d.order.recipient;
+      $('pay-net').textContent = d.order.chainName + ' — USDT (kontrak ' + d.order.usdtContract + ')';
+      $('pay-deadline').textContent = new Date(d.order.expiresAt).toLocaleString('id-ID');
+      $('pay-order').style.display = 'block';
+      $('pay-codebox').style.display = 'none';
+      show('Anda belum membayar. ' + (d.message || 'Kirim jumlah persis di atas sebelum batas waktu.'));
+      clearInterval(pollTimer);
+      pollTimer = setInterval(function(){ checkPay(false); }, 30000);
+      $('pay-order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch(e) {
+      show('Gagal membuat pesanan: ' + e.message + '\nCoba lagi sebentar lagi. Jangan kirim pembayaran sebelum pesanan berhasil dibuat.');
+    } finally { btn.disabled = false; }
+  }
+  async function checkPay(manual){
+    if (!orderId || checking) return;
+    checking = true;
+    var btn = $('pay-check'); if (btn) btn.disabled = true;
+    try {
+      var r = await fetch(API + '/api/pay/check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ orderId: orderId })
+      });
+      var d = await r.json().catch(function(){ return {}; });
+      if (d.status === 'pending') {
+        show('Anda belum membayar. ' + (d.message || 'Pembayaran belum terlihat.'));
+      } else if (d.status === 'confirming') {
+        show('Pembayaran Anda sudah terlihat, menunggu konfirmasi jaringan. ' + (d.message || ''));
+      } else if (d.message) {
+        show(d.message);
+      } else if (manual) {
+        show('Status: ' + (d.status || r.status));
+      }
+      if (d.status === 'paid') {
+        clearInterval(pollTimer);
+        if (d.code) {
+          $('pay-code').textContent = d.code;
+          $('pay-codebox').style.display = 'block';
+          $('pay-codebox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+      if (d.status === 'expired') clearInterval(pollTimer);
+    } catch(e) {
+      if (manual) show('Gagal cek pembayaran: ' + e.message + '\nJangan bayar lagi. Tunggu sebentar lalu ketuk cek pembayaran lagi.');
+    } finally {
+      checking = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+  $('pay-create').addEventListener('click', createOrder);
+  $('pay-check').addEventListener('click', function(){ checkPay(true); });
+})();
+</script>
+</body>
+</html>
