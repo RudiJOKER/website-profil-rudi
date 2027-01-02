@@ -16,14 +16,8 @@
     h2 { margin:30px 0 10px; font-size:24px; }
     p, li { color:var(--muted); }
     .panel { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px; margin:22px 0; }
-    label { display:block; font-weight:700; margin-bottom:8px; }
-    input { width:100%; font-size:22px; letter-spacing:.18em; text-align:center; padding:14px; border-radius:14px; border:1px solid var(--line); background:#050505; color:var(--text); }
-    button, .download { display:block; width:100%; border:0; border-radius:14px; padding:15px 18px; margin-top:14px; background:#f5f5f5; color:#0a0a0a; font-size:18px; font-weight:800; text-align:center; text-decoration:none; cursor:pointer; }
-    button:active, .download:active { transform:scale(.99); }
-    .message { min-height:24px; margin:10px 0 0; font-weight:700; }
-    .ok { color:var(--ok); }
-    .bad { color:var(--bad); }
-    [hidden] { display:none !important; }
+    .download { display:block; width:100%; border:0; border-radius:14px; padding:15px 18px; margin-top:14px; background:#f5f5f5; color:#0a0a0a; font-size:18px; font-weight:800; text-align:center; text-decoration:none; cursor:pointer; }
+    .download:active { transform:scale(.99); }
     code { overflow-wrap:anywhere; color:var(--text); }
     .small { font-size:14px; }
     footer { border-top:1px solid var(--line); margin-top:36px; padding-top:18px; color:var(--muted); font-size:14px; }
@@ -36,16 +30,10 @@
   <h1>DiD1 Auto Mint</h1>
   <p>Aplikasi Android mandiri untuk auto mint NFT EVM. Wallet burner dibuat di HP, private key disimpan terenkripsi, ada indikator ONLINE/OFFLINE, simulasi, dan mint terjadwal otomatis.</p>
 
-  <section class="panel" aria-labelledby="akses-title">
-    <h2 id="akses-title" style="margin-top:0">Masukkan kode akses</h2>
-    <label for="kode">Kode akses</label>
-    <input id="kode" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="32">
-    <button id="buka" type="button">Buka Download</button>
-    <p id="pesan" class="message" role="status"></p>
-    <div id="download-area" hidden>
-      <a class="download" href="DiD1-Auto-Mint-v1.4.2.apk" download>Download DiD1 Auto Mint v1.4.2</a>
-      <p class="small">Ukuran APK 90.788 bytes (sekitar 89 KB). Android 8.0 atau lebih baru.</p>
-    </div>
+  <section class="panel" aria-labelledby="download-title">
+    <h2 id="download-title" style="margin-top:0">Download aplikasi</h2>
+    <a class="download" href="DiD1-Auto-Mint-v1.4.2.apk" download>Download DiD1 Auto Mint v1.4.2</a>
+    <p class="small">Ukuran APK 90.788 bytes (sekitar 89 KB). Android 8.0 atau lebih baru.</p>
   </section>
 
   <h2>Fitur utama</h2>
@@ -77,49 +65,5 @@
     <a href="/">Kembali ke did1.web.id</a>
   </footer>
 </main>
-<script>
-  const expectedHash = 'ddec6bee42bfb087c1b1a7545a14531be63f9d2510001ff49b63e51dc4b76858';
-  const salt = 'did1-auto-mint-v1';
-  const input = document.getElementById('kode');
-  const button = document.getElementById('buka');
-  const message = document.getElementById('pesan');
-  const downloadArea = document.getElementById('download-area');
-
-  async function sha256(text) {
-    const data = new TextEncoder().encode(text);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  async function checkCode() {
-    const code = input.value.trim();
-    if (!code) {
-      message.textContent = 'Masukkan kode akses dulu.';
-      message.className = 'message bad';
-      return;
-    }
-    const hash = await sha256(salt + ':' + code);
-    if (hash === expectedHash) {
-      downloadArea.hidden = false;
-      message.textContent = 'Kode benar. Tombol download sudah terbuka.';
-      message.className = 'message ok';
-      sessionStorage.setItem('did1-auto-mint-access', '1');
-    } else {
-      downloadArea.hidden = true;
-      message.textContent = 'Kode akses salah.';
-      message.className = 'message bad';
-    }
-  }
-
-  button.addEventListener('click', checkCode);
-  input.addEventListener('keydown', event => {
-    if (event.key === 'Enter') checkCode();
-  });
-  if (sessionStorage.getItem('did1-auto-mint-access') === '1') {
-    downloadArea.hidden = false;
-    message.textContent = 'Download sudah terbuka untuk sesi browser ini.';
-    message.className = 'message ok';
-  }
-</script>
 </body>
 </html>
